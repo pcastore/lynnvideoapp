@@ -29,7 +29,7 @@ button{font:inherit;color:var(--ink);border:0;background:none;cursor:pointer}
 .btn{flex:1;min-height:58px;border-radius:16px;padding:12px;font-weight:700;color:#fff;background:#7c3aed}
 .main{background:#e11d74;width:100%;margin-top:14px}
 #copy{background:#047857}#undo{background:#c2410c}
-nav{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:auto;border-radius:30px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;gap:6px}
+nav{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:auto;border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;gap:6px}
 nav button{display:grid;justify-items:center;align-content:center;min-height:68px;font-size:13px;font-weight:700;color:#fff;border-radius:22px}
 nav button:nth-child(1){background:#1d4ed8}nav button:nth-child(2){background:#047857}nav button:nth-child(3){background:#c2410c}nav button:nth-child(4){background:#be185d}
 nav svg{width:26px;height:26px;fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;transition:fill-opacity .25s}
@@ -88,25 +88,26 @@ input[type=range]{border:0}
 #auth{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:rgba(11,27,69,.6);overflow:auto}
 #auth .card{width:100%;max-width:360px;background:#fff;border:1.5px solid #93b4ee;border-radius:20px;padding:22px}
 #auth img{display:block;width:72px;border-radius:18px;margin:0 auto 10px}
+.item{border:1.5px solid #93b4ee;border-radius:14px;padding:10px;margin-top:10px;overflow-wrap:anywhere}
+.item p{font-size:13px}progress[hidden]{display:none}
+#auth{background:#e6f2ff}
+.tools{display:flex;gap:8px}#me{width:40px;height:40px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center}
+#me svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+#link[hidden]{display:none}#link .btn,#link input{margin-top:10px}
 </style>
 </head>
 <body>
-<header class="glass">Video Voice Studio<button id="bell" aria-label="အသိပေးချက်"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button></header>
+<header class="glass">Video Voice Studio<span class="tools"><button id="me" data-tab="profile" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button><button id="bell" aria-label="အသိပေးချက်"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button></span></header>
 <div id="toast" role="status" hidden><span class="spin" id="spin"></span><span id="msg"></span><progress id="bar" max="100" value="0"></progress></div>
 <main>
   <section class="glass" id="panel" hidden><div id="notes"></div><button class="btn main" id="clear">အကုန်ရှင်းမယ်</button></section>
-  <section class="glass" data-page="get"><h2>ချိတ်ဆက်ခြင်း</h2>
-    <button class="btn" id="test">ချိတ်ဆက်မှု စစ်မယ်</button>
-    <button class="btn main" id="logout">Logout</button>
-    <button class="btn" id="install" hidden>App Install လုပ်မယ်</button>
-  </section>
   <section class="glass" data-page="get"><h2>Link ကနေ စာထုတ်</h2>
-    <label for="url">YouTube / TikTok link</label><input id="url" type="url" placeholder="https://">
+    <label for="url">YouTube / TikTok link</label><input id="url" type="url" placeholder="Link">
     <button class="btn main" data-do="transcript">Transcript ထုတ်မယ်</button>
   </section>
   <section class="glass" data-page="text"><h2>စာသား</h2>
     <div id="skel" hidden><i></i><i></i><i></i></div>
-    <textarea id="text" aria-label="စာသား" maxlength="20000" placeholder="Link ကနေ ထုတ်ပါ၊ ဒါမှမဟုတ် စာကို ဒီမှာ ရိုက်ထည့်ပါ"></textarea>
+    <textarea id="text" aria-label="စာသား" maxlength="20000" placeholder="စာရိုက်ပါ"></textarea>
     <label id="count">0 / 20000</label>
     <div class="row"><button class="btn" id="paste">Paste</button><button class="btn" id="copy">ကူးမယ်</button></div>
     <div class="row"><button class="btn" id="undo">ယခင်စာ ပြန်ယူမယ်</button><button class="btn" id="save">စာ သိမ်းမယ်</button></div>
@@ -115,7 +116,7 @@ input[type=range]{border:0}
     <select id="lang" aria-label="ဘာသာစကား"><option value="Burmese">မြန်မာ</option><option value="English">English</option><option value="Thai">ไทย</option><option value="Chinese">中文</option></select>
     <div class="row"><button class="btn main" data-do="translate">ဘာသာပြန်မယ်</button><button class="btn main" data-do="recap">Recap</button></div>
   </section>
-  <section class="glass" data-page="text"><h2>History</h2><button class="btn" id="hist">History ကြည့်မယ်</button><div id="list"></div></section>
+  <section class="glass" data-page="history"><h2>History</h2><div id="list"></div></section>
   <section class="glass" data-page="voice"><h2>အသံထုတ်</h2>
     <select id="voice" aria-label="အသံ"><option value="my-MM-NilarNeural">Nilar (မ)</option><option value="my-MM-ThihaNeural">Thiha (ကျား)</option></select>
     <button class="btn main" data-do="voice">အသံထုတ်မယ်</button>
@@ -134,11 +135,20 @@ input[type=range]{border:0}
   <section class="glass" data-page="video"><h2>ထုတ်ယူ</h2><button class="btn main" id="export">Video ထုတ်မယ်</button>
     <a class="btn main" id="dl" hidden>Video သိမ်းမယ်</a>
   </section>
+<section class="glass" data-page="profile"><h2>Profile</h2>
+    <p id="who"></p>
+    <label for="pin">Worker link (ဝှက်ထားသည်)</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN ၆ လုံး">
+    <button class="btn" id="show">ကြည့်မယ်</button>
+    <div id="link" hidden><input id="api" type="url" aria-label="Worker link" placeholder="Worker link"><button class="btn main" id="savelink">သိမ်းမယ်</button></div>
+    <button class="btn" id="test">ချိတ်ဆက်မှု စစ်မယ်</button>
+    <button class="btn" id="install" hidden>App Install လုပ်မယ်</button>
+    <button class="btn main" id="logout">Logout</button>
+  </section>
 </main>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Login" hidden>
   <div class="card"><img src="icon-192.png" alt=""><h2>Login</h2>
-    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
-    <label for="api">Worker link</label><input id="api" type="url" value="https://video.pca-game-store.workers.dev">
+    <label for="email">Email</label><input id="email" type="email" placeholder="Email" autocomplete="email">
     <button class="btn main" id="login">Login ဝင်မယ်</button>
   </div>
 </div>
@@ -148,11 +158,13 @@ input[type=range]{border:0}
   <button data-tab="text"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>စာသား</button>
   <button data-tab="voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>အသံ</button>
   <button data-tab="video"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Video</button>
+  <button data-tab="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>History</button>
 </nav>
 <script>
 const $ = (id) => document.getElementById(id);
 let previous = "", timer, pending = "";
-$("api").value = localStorage.getItem("api") || $("api").value;
+const DEFAULT_API = "https://video.pca-game-store.workers.dev";
+const apiLink = () => localStorage.getItem("api") || DEFAULT_API;
 
 function toast(text, value) {
   clearTimeout(timer);
@@ -173,10 +185,8 @@ function notify(text, bad) {
   toast(text, 100);
 }
 
-async function call(body) {
-  const api = $("api").value.trim();
+async function call(body, api = apiLink()) {
   if (!api.startsWith("https://")) throw new Error("Worker link (https) ထည့်ပါ");
-  localStorage.setItem("api", api);
   const res = await fetch(api, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
@@ -211,12 +221,14 @@ const actions = {
     const res = await call({ action: "voice", text: need(), voice: $("voice").value });
     const p = $("player");
     URL.revokeObjectURL(p.src);
-    p.src = URL.createObjectURL(await res.blob());
+    const audio = await res.blob();
+    p.src = URL.createObjectURL(audio);
     $("a").src = p.src;
     p.hidden = false;
     $("mp3").href = p.src;
     $("mp3").hidden = false;
     p.play().catch(() => {});
+    await saveHistory(audio, "audio");
   },
 };
 
@@ -236,6 +248,10 @@ function tab(name) {
   document.querySelectorAll("[data-page]").forEach((x) => x.hidden = x.dataset.page !== name);
   document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.tab === name));
   scrollTo(0, 0);
+  if (name === "history") renderHistory();
+  $("link").hidden = true;
+  $("pin").value = $("api").value = "";
+  $("who").textContent = localStorage.getItem("email") || "";
 }
 document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => tab(b.dataset.tab));
 tab("get");
@@ -253,7 +269,7 @@ $("install").onclick = async () => { await installEvent.prompt(); $("install").h
 
 async function run(label, task) {
   if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
-  const buttons = document.querySelectorAll("[data-do], #test, #login, #export, #preview, #hist");
+  const buttons = document.querySelectorAll("[data-do], #test, #login, #show, #savelink, #export, #preview, #hist");
   const wait = /စာထုတ်|ဘာသာပြန်|Recap/.test(label);
   $("skel").hidden = !wait; $("text").hidden = wait;
   buttons.forEach((x) => x.disabled = true);
@@ -308,27 +324,104 @@ $("login").onclick = () => run("Login", async () => {
     await call({ action: "ping" });
     localStorage.setItem("email", pending);
     showAuth();
-  } finally { pending = ""; }
+    tab("get");
+  } catch (e) { localStorage.removeItem("api"); throw e; }
+  finally { pending = ""; }
 });
 $("logout").onclick = () => {
   localStorage.removeItem("email");
-  $("list").replaceChildren();
-  showAuth();
+  location.reload();
 };
 showAuth();
 
-const history10 = () => JSON.parse(localStorage.getItem("history") || "[]");
-function saveHistory(text) {
-  try { localStorage.setItem("history", JSON.stringify([text, ...history10()].slice(0, 10))); }
-  catch { notify("History မသိမ်းနိုင်ပါ", true); }
+$("show").onclick = () => run("PIN", async () => {
+  await call({ action: "pin", pin: $("pin").value });
+  $("pin").value = "";
+  $("api").value = apiLink();
+  $("link").hidden = false;
+});
+$("savelink").onclick = () => run("Link သိမ်းခြင်း", async () => {
+  const api = $("api").value.trim();
+  await call({ action: "ping" }, api);
+  localStorage.setItem("api", api);
+  $("link").hidden = true;
+  $("api").value = "";
+});
+
+let dbPromise;
+const db = () => dbPromise ||= new Promise((ok, no) => {
+  const q = indexedDB.open("vvs", 1);
+  q.onupgradeneeded = () => q.result.createObjectStore("h", { keyPath: "id", autoIncrement: true }).createIndex("user", "user");
+  q.onsuccess = () => ok(q.result);
+  q.onerror = () => no(q.error);
+});
+async function store(mode, fn) {
+  const t = (await db()).transaction("h", mode);
+  const q = fn(t.objectStore("h"));
+  return new Promise((ok, no) => { t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); });
 }
-$("hist").onclick = () => $("list").replaceChildren(...history10().map((t) => {
+const mine = () => store("readonly", (h) => h.index("user").getAll(localStorage.getItem("email")));
+const KINDS = { text: ["စာသား", "txt"], audio: ["အသံ", "mp3"], video: ["Video", "mp4"] };
+async function saveHistory(data, kind = "text") {
+  try {
+    const blob = kind === "text" ? new Blob([data], { type: "text/plain;charset=utf-8" }) : data;
+    const preview = (kind === "text" ? data : $("text").value).slice(0, 60);
+    await store("readwrite", (h) => h.add({ user: localStorage.getItem("email"), kind, blob, preview, at: Date.now() }));
+    for (const old of (await mine()).slice(0, -20)) await store("readwrite", (h) => h.delete(old.id));
+  } catch { notify("History မသိမ်းနိုင်ပါ (ဖုန်း storage စစ်ပါ)", true); }
+}
+function download(item, bar) {
+  const reader = new FileReader();
+  bar.hidden = false;
+  bar.value = 0;
+  reader.onprogress = (e) => { if (e.lengthComputable) bar.value = (e.loaded / e.total) * 100; };
+  reader.onerror = () => notify("Download မရပါ", true);
+  reader.onload = () => {
+    bar.value = 100;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([reader.result], { type: item.blob.type }));
+    const ext = item.blob.type.includes("webm") ? "webm" : KINDS[item.kind][1];
+    a.download = item.kind + "-" + item.at + "." + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
+  reader.readAsArrayBuffer(item.blob);
+}
+function button(label, onclick) {
   const b = document.createElement("button");
-  b.className = "btn main";
-  b.textContent = t.slice(0, 60);
-  b.onclick = () => setText(t);
+  b.className = "btn";
+  b.textContent = label;
+  b.onclick = onclick;
   return b;
-}));
+}
+async function renderHistory() {
+  const items = (await mine().catch(() => [])).reverse();
+  $("list").querySelectorAll("audio, video").forEach((m) => URL.revokeObjectURL(m.src));
+  $("list").replaceChildren(...items.map((item) => {
+    const box = document.createElement("div"), title = document.createElement("p"), row = document.createElement("div"), bar = document.createElement("progress");
+    box.className = "item";
+    title.textContent = KINDS[item.kind][0] + " | " + new Date(item.at).toLocaleString() + " | " + item.preview;
+    row.className = "row";
+    bar.max = 100;
+    bar.hidden = true;
+    row.append(
+      button("ကြည့်မယ်", async () => {
+        if (item.kind === "text") { setText(await item.blob.text()); return tab("text"); }
+        if (box.querySelector(item.kind)) return;
+        const m = document.createElement(item.kind);
+        m.controls = true;
+        m.playsInline = true;
+        m.src = URL.createObjectURL(item.blob);
+        box.append(m);
+      }),
+      button("Download", () => download(item, bar)),
+      button("ဖျက်မယ်", async () => { await store("readwrite", (h) => h.delete(item.id)); renderHistory(); }),
+    );
+    box.append(title, row, bar);
+    return box;
+  }));
+  if (!items.length) $("list").textContent = "History မရှိသေးပါ";
+}
 
 // ---------- Video + Voice ----------
 const v = $("v"), a = $("a"), cv = $("cv");
@@ -404,7 +497,9 @@ async function render(record) {
   await new Promise((r) => { rec.onstop = r; rec.stop(); });
   const link = $("dl");
   URL.revokeObjectURL(link.href);
-  link.href = URL.createObjectURL(new Blob(parts, { type: rec.mimeType }));
+  const video = new Blob(parts, { type: rec.mimeType });
+  link.href = URL.createObjectURL(video);
+  await saveHistory(video, "video");
   link.download = "recap." + (rec.mimeType.includes("mp4") ? "mp4" : "webm");
   link.hidden = false;
   cv.hidden = true;
