@@ -3,179 +3,274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;connect-src https:;manifest-src 'self';worker-src 'self';img-src 'self' data: https://t.me;media-src blob:;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/lamejs@1.2.1/;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;connect-src https:;manifest-src 'self';worker-src 'self';img-src 'self' data: https://t.me;media-src blob:;base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Video Voice Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2563eb">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;900&family=Noto+Serif+Myanmar:wght@700&family=Padauk:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#cfe8ff;--ink:#0b1b45;--mute:#23376b;--glass:#fff;--line:#1d4ed8;--a:#1d4ed8}
+:root{color-scheme:light;--bg:#eef1f8;--card:#fff;--field:#f5f7fc;--ink:#131a2e;--mute:#5a647f;--edge:#dce1ee;--a:#4f46e5;--soft:#ecebfd}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1120;--card:#161c30;--field:#1e253d;--ink:#eef0fa;--mute:#a3acc7;--edge:#2c3554;--a:#7c74ff;--soft:#28285a}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font:16px/1.8 Padauk,"Noto Sans Myanmar",sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding:96px 14px calc(140px + env(safe-area-inset-bottom))}
-.glass{background:#fff;border:0;box-shadow:0 6px 16px #b4d2f0}
-header{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;max-width:560px;margin:auto;border-radius:99px;padding:10px 22px;font-size:18px;font-weight:700}
-main{max-width:560px;margin:auto;display:grid;gap:14px}
-section{border-radius:24px;padding:16px}
-label{display:block;color:var(--mute);font-size:14px;margin:4px 0}
-input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#eef6ff;border:0;border-radius:14px;padding:14px;min-height:56px;outline:none}
-input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--a)}
-textarea{min-height:280px;resize:vertical}
-option{color:#14254a}
-.row{display:flex;gap:10px;margin-top:10px}
-button{font:inherit;color:var(--ink);border:0;background:none;cursor:pointer}
-.btn{flex:1;min-height:58px;border-radius:16px;padding:12px;font-weight:700;color:#fff;background:#7c3aed}
-.main{background:#e11d74;width:100%;margin-top:14px}
-#copy{background:#047857}#undo{background:#c2410c}
-nav{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:auto;border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;gap:6px}
-nav button{display:grid;justify-items:center;align-content:center;min-height:68px;font-size:13px;font-weight:700;color:#fff;border-radius:22px}
-nav button:nth-child(1){background:#1d4ed8}nav button:nth-child(2){background:#047857}nav button:nth-child(3){background:#c2410c}nav button:nth-child(4){background:#be185d}
-nav svg{width:26px;height:26px;fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;transition:fill-opacity .25s}
-nav button.on{box-shadow:inset 0 0 0 4px #facc15}
-nav button.on svg{fill-opacity:.9;animation:pop .45s}
-@keyframes pop{40%{transform:scale(1.35)}}
-button:disabled{opacity:.45}
-#status{color:var(--a);font-weight:700;min-height:28px;text-align:center}
-audio{width:100%;margin-top:10px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-header{display:flex;justify-content:space-between;align-items:center}
-#bell{width:44px;height:44px;border-radius:50%;background:#e11d74;color:#fff;display:grid;place-items:center}
-#bell svg{width:24px;height:24px;fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:1.8}
-#bell.on svg{fill-opacity:1;animation:pop .45s}
-#notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#notes[hidden],#toast[hidden],#logout[hidden]{display:none}
-.note{border-radius:14px;padding:10px;font-size:13px;color:#fff;background:#047857;overflow-wrap:anywhere}
-.note.bad{background:#b91c1c}
-#toast{position:fixed;z-index:9;top:calc(84px + env(safe-area-inset-top));left:14px;right:14px;max-width:560px;margin:auto;border-radius:16px;padding:12px 16px;color:#fff;background:#0b1b45}
-progress{width:100%;height:10px;accent-color:#facc15}
-a.btn{text-decoration:none;text-align:center}a.btn[hidden]{display:none}
-.spin{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:middle;border:3px solid #fff;border-top-color:#e11d74;border-radius:50%;animation:rot .8s linear infinite}
+[hidden]{display:none!important}
+body{font:14px/1.8 "Noto Sans Myanmar",sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding:calc(104px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom))}
+header,nav,section,#toast,#auth .card{background:var(--card);border:1px solid var(--edge);border-radius:18px}
+header{position:fixed;z-index:5;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;max-width:560px;margin:auto;padding:8px 10px 2px 16px}
+.top,.tools,.row,.gen,.check{display:flex;align-items:center;gap:8px}.top{justify-content:space-between;font-size:16px}
+#ui,#me,#bell{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--a);display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:700}
+#me img{width:100%;height:100%;object-fit:cover}
+#me svg,#bell svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+#bell.on{background:#e11d48;color:#fff}
+#usage{display:block;width:100%;text-align:left;font-size:11px;color:var(--mute);white-space:nowrap;overflow-x:auto}
+main{max-width:560px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+section{padding:16px}
+h2{font-size:16px;margin-bottom:8px}
+label{display:block;color:var(--mute);font-size:12px;margin-top:10px}
+button,input,select,textarea{font:inherit;color:var(--ink);cursor:pointer}button{border:0;background:none}
+input,textarea,select{width:100%;min-height:44px;padding:8px 12px;background:var(--field);border:1px solid var(--edge);border-radius:12px;cursor:auto}
+textarea{min-height:170px;resize:vertical}#vtext{min-height:130px}#subtext{min-height:90px}#subs{min-height:150px}
+:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--a)}input[type=color]{padding:4px}
+input[type=file]{border-style:dashed}input[type=file]::file-selector-button{font:inherit;background:var(--a);color:#fff;border:0;border-radius:8px;padding:4px 12px;margin-right:10px}
+.row{margin-top:8px}.row>*{flex:1;min-width:0}
+.btn{display:block;width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--soft);color:var(--a);font-weight:700;text-align:center;text-decoration:none}
+.btn.main{background:var(--a);color:#fff}
+button:active{transform:scale(.97)}button:disabled{opacity:.45}
+.check input{width:20px;min-height:20px;flex:none}
+nav{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;gap:4px}
+nav button{display:grid;justify-items:center;min-height:52px;padding:6px 0;border-radius:12px;font-size:11px;color:var(--mute)}
+nav button.on{background:var(--soft);color:var(--a);font-weight:700}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;z-index:9;top:calc(100px + env(safe-area-inset-top));left:12px;right:12px;max-width:560px;margin:auto;padding:10px 16px}
+progress{width:100%;height:8px;accent-color:var(--a)}.gen progress{flex:1}
+.spin{display:inline-block;width:16px;height:16px;margin-right:8px;border:3px solid var(--edge);border-top-color:var(--a);border-radius:50%;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(1turn)}}
-#skel{display:grid;gap:10px}#skel[hidden]{display:none}
-#skel i{height:20px;border-radius:8px;background:#b9d8f8;animation:pulse 1s infinite alternate}
-#skel i:last-child{width:60%}
+#skel{display:grid;gap:10px}#skel i{height:18px;border-radius:8px;background:var(--edge)}
+audio,video,canvas{display:block;width:100%;border-radius:12px;margin-top:8px}
+.item{border:1px solid var(--edge);border-radius:12px;padding:10px;margin-top:8px;overflow-wrap:anywhere}
+.note{border-radius:12px;padding:8px 12px;margin-top:8px;background:#047857;color:#fff;overflow-wrap:anywhere}.note.bad{background:#b91c1c}
+#notes:empty::after{content:"—";display:block;text-align:center}
+.nrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge)}
+.nrow::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#047857;color:#fff;font-size:11px}
+.nrow.bad::before{content:"!";background:#b91c1c}.nrow span{flex:1;min-width:0;overflow-wrap:anywhere}.nrow small{color:var(--mute)}
+summary{cursor:pointer;font-weight:700;margin-top:10px}#cfields{display:grid;gap:4px}
+#auth{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:var(--bg);overflow:auto}
+#auth .card{width:100%;max-width:360px;padding:22px}#auth img{display:block;width:72px;border-radius:18px;margin:0 auto 10px}
+#avatar{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:auto}#who{text-align:center}
+#stage{position:sticky;z-index:3;top:calc(94px + env(safe-area-inset-top));padding:8px}
+#sp,#cv{width:auto;max-width:100%;max-height:32vh;margin:auto;background:#000}#sp{touch-action:none;cursor:move}#cv:not([hidden])~#sp{display:none}
+#chips{display:flex;gap:4px;margin-top:8px}#chips button{flex:1;border-radius:10px;font-size:12px;color:var(--mute);min-height:36px}
+#chips button.on{background:var(--a);color:#fff}
+main[data-sub=files] [data-s]:not([data-s=files]),main[data-sub=sub] [data-s]:not([data-s=sub]),main[data-sub=logo] [data-s]:not([data-s=logo]),main[data-sub=word] [data-s]:not([data-s=word]),main[data-sub=out] [data-s]:not([data-s=out]){display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#snow{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--a);font-size:18px}#snow[aria-pressed=false]{opacity:.4}
+#flakes{position:fixed;inset:0;width:100%;height:100%;margin:0;border-radius:0;pointer-events:none;z-index:20}
+video:not([src]){display:none}
+/* icons + motion */
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ic .d{fill:currentColor;stroke:none;opacity:.14;transition:opacity .3s}
+.ic *{transform-box:fill-box;transform-origin:center}
+nav .ic{width:24px;height:24px;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+nav button{transition:background .25s,color .25s}
+nav button.on .ic{transform:translateY(-2px) scale(1.14)}
+nav button.on .d{opacity:.32}
+.on .ic-link .m{animation:link .7s ease}
+.on .ic-text .w{stroke-dasharray:1;animation:draw .9s ease}
+.on .ic-voice .v{animation:wave .8s ease-in-out infinite alternate}.on .ic-voice .v2{animation-delay:.4s}
+.on .ic-video .p{animation:nudge .6s ease 2}
+.on .ic-history .h{transform-origin:50% 100%;animation:rot 1s ease}
+#snow .ic{width:21px;height:21px}#snow[aria-pressed=true] .ic{animation:rot 7s linear infinite}
+#bell.on .ic{animation:ring 1.6s ease-in-out infinite;transform-origin:50% 10%}#bell.on .d{opacity:.35}
+#me:hover .ic,#me:active .ic{animation:nudge .5s ease}
+header{animation:drop .5s ease backwards}nav{animation:rise .5s ease backwards}
+main>section:not(#stage){animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+main>section:nth-of-type(3n){animation-delay:.07s}
+#stage{animation:fade .4s ease}
+#toast,.item,.note,.nrow{animation:rise .35s ease backwards}
+.btn,#chips button,#ui,#me,#bell,#snow{transition:transform .15s,filter .2s,background .25s,box-shadow .25s}
+.btn.main{background-image:linear-gradient(110deg,transparent 35%,#ffffff40 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;transition:transform .15s,background-position .6s,box-shadow .25s}
+.btn.main:hover,.btn.main:active{background-position:-20% 0;box-shadow:0 6px 18px #4f46e555}
+input,textarea,select{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}
+#skel i{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes link{40%{transform:rotate(-14deg) scale(1.15)}}
+@keyframes wave{from{transform:scaleY(.4);opacity:.4}to{transform:scaleY(1.4)}}
+@keyframes nudge{50%{transform:translateX(2px) scale(1.18)}}
+@keyframes ring{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
 @keyframes pulse{to{opacity:.35}}
-video,canvas{width:100%;border-radius:14px;margin-top:10px}canvas[hidden]{display:none}
-input[type=range]{min-height:44px;padding:0}
-/* clean theme */
-body{font:400 15px/1.9 "Noto Sans Myanmar",sans-serif;background:#e6f2ff}
-header{font-size:16px;font-weight:600;padding:6px 8px 6px 20px}
-#bell{width:40px;height:40px;background:#2563eb}#bell svg{width:21px;height:21px}
-section{border-radius:20px;padding:18px}
-label{font-size:13px;font-weight:500;margin:10px 0 4px}
-input,select{min-height:48px;padding:10px 14px;border-radius:12px;font-size:15px}
-textarea{min-height:220px;border-radius:12px;font-size:15px}
-.btn,.btn.main,#copy,#undo{min-height:46px;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.6;background:#e6f0ff;color:#1e40af}
-.btn.main{background:#2563eb;color:#fff;margin-top:12px}
-.row{gap:8px}.row>*{flex:1;min-width:0}
-nav{border-radius:24px;padding:6px;gap:4px}
-nav button,nav button:nth-child(n){min-height:58px;border-radius:18px;background:#fff;color:#51628a;font-size:12px;font-weight:600}
-nav button.on{background:#2563eb;color:#fff;box-shadow:none}
-nav svg{width:23px;height:23px}
-button:active,.btn:active{transform:scale(.97)}
-section,header,nav,#toast{border:1.5px solid #93b4ee}
-input,textarea,select,audio,video{border:1.5px solid #93b4ee}
-.btn,.btn.main,#copy,#undo{border:1.5px solid #2563eb;display:block;width:100%}
-nav button,nav button:nth-child(n){border:1.5px solid #c7d7f5}
-h2{font-size:15px;border-bottom:1.5px solid #c7d7f5;padding-bottom:6px;margin-bottom:10px}
-section>.btn{margin-top:10px}
-input[type=file]{padding:8px;border-style:dashed;background:#fff}
-input[type=file]::file-selector-button{font:inherit;font-weight:600;color:#fff;background:#2563eb;border:0;border-radius:10px;padding:8px 14px;margin-right:10px;cursor:pointer}
-input[type=range]{border:0}
-[data-page][hidden],.btn[hidden],audio[hidden],#auth[hidden],#panel[hidden]{display:none}
-#auth{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:rgba(11,27,69,.6);overflow:auto}
-#auth .card{width:100%;max-width:360px;background:#fff;border:1.5px solid #93b4ee;border-radius:20px;padding:22px}
-#auth img{display:block;width:72px;border-radius:18px;margin:0 auto 10px}
-.item{border:1.5px solid #93b4ee;border-radius:14px;padding:10px;margin-top:10px;overflow-wrap:anywhere}
-.item p{font-size:13px}progress[hidden]{display:none}
-#auth{background:#e6f2ff}
-.tools{display:flex;gap:8px}#me{width:40px;height:40px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center}
-#me svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
-#link[hidden]{display:none}#link .btn,#link input{margin-top:10px}
-#ask{display:block;margin-top:10px}
-.gen{display:flex;align-items:center;gap:8px;margin-top:8px}.gen progress{flex:1;height:12px;accent-color:#2563eb}
-#keylist .note{margin-top:8px}
-#me{overflow:hidden;padding:0}#me img{width:100%;height:100%;object-fit:cover}
-#avatar{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto;border:2px solid #2563eb}#avatar[hidden]{display:none}
-#who{text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav button{position:relative}
+nav button:nth-child(-n+4)::after{position:absolute;top:2px;right:8px;font-size:9px;opacity:.7}
+nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{content:"2"}nav button:nth-child(3)::after{content:"3"}nav button:nth-child(4)::after{content:"4"}
+.next{border:1px dashed var(--a)}
 </style>
 </head>
 <body>
-<header class="glass">Video Voice Studio<span class="tools"><button id="me" data-tab="profile" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button><button id="bell" aria-label="အသိပေးချက်"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button></span></header>
+<header class="glass"><div class="top"><b>Video Voice Studio</b><span class="tools"><button id="snow" aria-label="Snow" aria-pressed="true"><svg class="ic ic-snow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500M3 10.500l3.500-1.500L6 5.200M21 13.500L17.500 15l.500 3.800M3 13.500L6.500 15 6 18.800M21 10.500L17.500 9l.500-3.800"/></svg></button><button id="ui" aria-label="Language">EN</button><button id="me" data-tab="profile" aria-label="Profile"><svg class="ic ic-me" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path class="d" d="M4 21c0-4.500 4-6 8-6s8 1.500 8 6z"/><path d="M4 21c0-4.500 4-6 8-6s8 1.500 8 6"/></svg></button><button id="bell" aria-label="Notifications"><svg class="ic ic-bell" viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7zM12 2v2"/><path d="M9.500 20a2.600 2.600 0 0 0 5 0"/></svg></button></span></div><button id="usage" aria-label="API usage">API …</button></header>
 <div id="toast" role="status" hidden><span class="spin" id="spin"></span><span id="msg"></span><progress id="bar" max="100" value="0"></progress></div>
-<main>
-  <section class="glass" id="panel" hidden><div id="notes"></div><button class="btn main" id="clear">အကုန်ရှင်းမယ်</button></section>
-  <section class="glass" data-page="get"><h2>Link ကနေ စာထုတ်</h2>
+<canvas id="flakes" aria-hidden="true"></canvas>
+<main data-sub="files">
+  <section class="glass" id="panel" hidden><div id="notes"></div><button class="btn main" id="clear" data-en="Clear all">အကုန်ရှင်းမယ်</button></section>
+  <section class="glass" data-page="get"><h2 data-en="Transcript from link">Link ကနေ စာထုတ်</h2>
     <label for="url">YouTube / TikTok link</label><input id="url" type="url" placeholder="Link">
-    <button class="btn main" data-do="transcript">Transcript ထုတ်မယ်</button>
+    <button class="btn main" data-do="transcript" data-en="Get transcript">Transcript ထုတ်မယ်</button>
   </section>
-  <section class="glass" data-page="text"><h2>စာသား</h2>
+  <section class="glass" data-page="text"><h2 data-en="Text">စာသား</h2>
     <div id="skel" hidden><i></i><i></i><i></i></div>
-    <textarea id="text" aria-label="စာသား" maxlength="20000" placeholder="စာရိုက်ပါ"></textarea>
+    <textarea id="text" aria-label="Text" maxlength="20000" placeholder="စာရိုက်ပါ" data-ph="Type here"></textarea>
     <label id="count">0 / 20000</label>
-    <div class="row"><button class="btn" id="paste">Paste</button><button class="btn" id="copy">ကူးမယ်</button></div>
-    <div class="row"><button class="btn" id="undo">ယခင်စာ ပြန်ယူမယ်</button><button class="btn" id="save">စာ သိမ်းမယ်</button></div>
+    <div class="row"><button class="btn" id="paste">Paste</button><button class="btn" id="copy" data-en="Copy">ကူးမယ်</button></div>
+    <div class="row"><button class="btn" id="undo" data-en="Restore previous">ယခင်စာ ပြန်ယူမယ်</button><button class="btn" id="save" data-en="Save text">စာ သိမ်းမယ်</button></div>
   </section>
-  <section class="glass" data-page="text"><h2>ဘာသာပြန် / Recap</h2>
-    <select id="lang" aria-label="ဘာသာစကား"><option value="Burmese">မြန်မာ</option><option value="English">English</option><option value="Thai">ไทย</option><option value="Chinese">中文</option></select>
-    <div class="row"><button class="btn main" data-do="translate">ဘာသာပြန်မယ်</button><button class="btn main" data-do="recap">Recap</button></div>
+  <section class="glass" data-page="text"><h2 data-en="Translate / Recap">ဘာသာပြန် / Recap</h2>
+    <select id="lang" aria-label="Target language"><option value="Burmese">မြန်မာ</option><option value="English">English</option><option value="Thai">ไทย</option><option value="Chinese">中文</option></select>
+    <label for="tone" data-en="Style">ပြောဟန်</label><select id="tone"><option value="casual" data-en="Everyday talk">နေ့စဉ်စကားပြော</option><option value="story" data-en="Storytelling">ဇာတ်လမ်းပြောပြ</option><option value="formal" data-en="Polite / formal">ယဉ်ကျေး/တရားဝင်</option></select>
+    <label for="tmodel">Model</label><select id="tmodel"></select>
+    <div class="row"><button class="btn main" data-do="translate" data-en="Translate">ဘာသာပြန်မယ်</button><button class="btn main" data-do="recap">Recap</button></div>
   </section>
   <section class="glass" data-page="history"><h2>History</h2><div id="list"></div></section>
-  <section class="glass" data-page="voice"><h2>အသံထုတ်</h2>
-    <select id="voice" aria-label="အသံ"><option value="my-MM-NilarNeural">Nilar (မ)</option><option value="my-MM-ThihaNeural">Thiha (ကျား)</option></select>
-    <button class="btn main" data-do="voice">အသံထုတ်မယ်</button>
-    <audio id="player" controls hidden></audio><a class="btn" id="mp3" hidden download="voice.wav">အသံ သိမ်းမယ်</a>
+  <section class="glass" data-page="voice"><h2 data-en="Text to speech">အသံထုတ်</h2>
+    <textarea id="vtext" aria-label="Text to speak" maxlength="20000" placeholder="အသံထုတ်ချင်တဲ့ စာ ရိုက်ပါ" data-ph="Type the text to speak"></textarea>
+    <label id="vcount">0 / 3000</label>
+    <label for="voice" data-en="Voice">အသံ</label><select id="voice"></select>
+    <label for="vmodel">Model</label><select id="vmodel"></select>
+    <div class="row"><button class="btn" id="sample" data-en="▶ Listen to sample">▶ စမ်းနားထောင်</button><button class="btn main" data-do="voice" data-en="Generate">အသံထုတ်မယ်</button></div>
+    <audio id="player" controls hidden></audio><button class="btn" id="mp3" hidden data-en="Save MP3">MP3 သိမ်းမယ်</button>
+    <details><summary data-en="+ Add your own voice / model">+ ကိုယ်ပိုင် အသံ / Model ထည့်</summary>
+      <div id="cfields">
+        <input id="cname" maxlength="30" placeholder="အသံနာမည်" data-ph="Voice name">
+        <select id="cbase" aria-label="Base voice"></select>
+        <input id="cstyle" maxlength="200" placeholder="Style (English) - calm, slow">
+        <button class="btn" id="cadd" data-en="Add voice">အသံ ထည့်မယ်</button>
+        <button class="btn" id="cdel" data-en="Remove selected custom voice">ရွေးထားတဲ့ ကိုယ်ပိုင်အသံ ဖျက်မယ်</button>
+        <input id="cmodel" maxlength="60" placeholder="Model ID (gemini-...)">
+        <button class="btn" id="madd" data-en="Add model">Model ထည့်မယ်</button>
+      </div>
+    </details>
   </section>
-  <section class="glass" data-page="video">    <h2>ဖိုင်ရွေး</h2><label for="vfile">Video ဖိုင်</label><input id="vfile" type="file" accept="video/*">
-    <label for="afile">အသံဖိုင် (မရွေးရင် ထုတ်ထားတဲ့အသံ သုံးမယ်)</label><input id="afile" type="file" accept="audio/*">
-    <video id="v" playsinline controls></video><canvas id="cv" hidden></canvas>
-    </section>
-  <section class="glass" data-page="video"><h2>အချိန်နဲ့ အသံ ညှိ</h2><div class="row"><label>စမယ့် စက္ကန့်<input id="start" type="number" min="0" step="0.1" value="0"></label><label>ဆုံးမယ့် စက္ကန့်<input id="end" type="number" min="0" step="0.1" value="0"></label></div>
-    <label>အသံစမယ့်အချိန် <b id="o1">0</b> စက္ကန့်<input id="offset" type="range" min="0" max="30" step="0.1" value="0"></label>
-    <label>အသံအမြန်နှုန်း <b id="o2">1</b><input id="rate" type="range" min="0.5" max="2" step="0.01" value="1"></label>
-    <label>မူရင်းအသံ အကျယ်<input id="vol" type="range" min="0" max="1" step="0.05" value="0.1"></label>
-    <div class="row"><button class="btn" id="fit">အရှည် ညှိမယ်</button><button class="btn" id="preview">စမ်းကြည့်မယ်</button></div>
-    </section>
-  <section class="glass" data-page="video"><h2>ထုတ်ယူ</h2><button class="btn main" id="export">Video ထုတ်မယ်</button>
-    <a class="btn main" id="dl" hidden>Video သိမ်းမယ်</a>
+  <section data-page="voice"><h2 data-en="File tools">ဖိုင်ပြောင်း</h2>
+    <label for="cfile" data-en="Video / audio → MP3, or text / subtitle file → voice box">Video / အသံ → MP3၊ စာ / SRT ဖိုင် → အသံထုတ်အကွက်</label>
+    <input id="cfile" type="file" accept="video/*,audio/*,.txt,.srt,.vtt">
+    <button class="btn main" id="convert" data-en="Convert">ပြောင်းမယ်</button>
+    <button class="btn" id="cdl" hidden data-en="Download MP3">MP3 ဒေါင်းမယ်</button>
   </section>
-<section class="glass" data-page="profile"><h2>Profile</h2>
+  <section id="stage" data-page="video"><canvas id="cv" hidden></canvas><canvas id="sp" width="720" height="1280" aria-label="Preview"></canvas>
+    <div id="chips"><button data-v="files" data-en="Files" class=on>ဖိုင်</button><button data-v="sub" data-en="Subs">စာတန်း</button><button data-v="logo" data-en="Logo">Logo</button><button data-v="word" data-en="Text">စာ</button><button data-v="out" data-en="Export">ထုတ်ယူ</button></div></section>
+  <section data-page="video" data-s="logo"><h2>Logo</h2><input id="lfile" type="file" accept="image/*" aria-label="Logo">
+<label><span data-en="Position">နေရာ</span><select id="lpos"><option value="" data-en="Custom (drag)">ဆွဲရွှေ့ထား</option><option value="15,10">↖</option><option value="50,10">↑</option><option value="85,10">↗</option><option value="15,50">←</option><option value="50,50">•</option><option value="85,50">→</option><option value="15,90">↙</option><option value="50,90">↓</option><option value="85,90">↘</option></select></label>
+<label><span data-en="Left ↔ right">ဘယ် ↔ ညာ</span><input id="lx" type="range" min="0" max="100" value="85"></label>
+<label><span data-en="Up ↕ down">အပေါ် ↕ အောက်</span><input id="ly" type="range" min="0" max="100" value="10"></label>
+<label><span data-en="Size">အရွယ်</span><input id="lsize" type="range" min="5" max="80" value="20"></label>
+<label><span data-en="Opacity">အထင် / အမှိန်</span><input id="lop" type="range" min="5" max="100" value="100"></label>
+<label><span data-en="Brightness">အလင်း / အမှောင်</span><input id="lbri" type="range" min="-100" max="100" value="0"></label>
+<div class="row"><label><span data-en="Tint colour">ဆိုးမယ့်အရောင်</span><input id="lcolor" type="color" value="#ffffff"></label><label><span data-en="Tint strength">အရောင်ပြင်းအား</span><input id="ltint" type="range" min="0" max="100" value="0"></label>
+</div>
+    <button class="btn" id="lclear" data-en="Remove logo">Logo ဖယ်မယ်</button></section>
+  <section data-page="video" data-s="word"><h2 data-en="Add text">စာထည့်</h2><input id="wtext" maxlength="80" aria-label="Text" placeholder="Channel name">
+    <label>Font<select id="wfont"></select></label>
+<label><span data-en="Position">နေရာ</span><select id="wpos"><option value="" data-en="Custom (drag)">ဆွဲရွှေ့ထား</option><option value="15,10">↖</option><option value="50,10">↑</option><option value="85,10">↗</option><option value="15,50">←</option><option value="50,50">•</option><option value="85,50">→</option><option value="15,90">↙</option><option value="50,90">↓</option><option value="85,90">↘</option></select></label>
+<label><span data-en="Left ↔ right">ဘယ် ↔ ညာ</span><input id="wx" type="range" min="0" max="100" value="50"></label>
+<label><span data-en="Up ↕ down">အပေါ် ↕ အောက်</span><input id="wy" type="range" min="0" max="100" value="90"></label>
+<label><span data-en="Size">အရွယ်</span><input id="wsize" type="range" min="2" max="20" value="6"></label>
+<label><span data-en="Opacity">အထင် / အမှိန်</span><input id="wop" type="range" min="5" max="100" value="100"></label>
+<label><span data-en="Colour">အရောင်</span><input id="wcolor" type="color" value="#ffffff"></label></section>
+  <section class="glass" data-page="video" data-s="files"><h2 data-en="Choose files">ဖိုင်ရွေး</h2><label for="vfile" data-en="Video file (optional)">Video ဖိုင် (မပါလည်း ရ)</label><input id="vfile" type="file" accept="video/*">
+    <label for="afile" data-en="Audio file (empty = use generated voice)">အသံဖိုင် (မရွေးရင် ထုတ်ထားတဲ့အသံ သုံးမယ်)</label><input id="afile" type="file" accept="audio/*">
+    <video id="v" playsinline controls></video>
+    <label for="shape" data-en="Without video: shape and background">Video မပါရင် ပုံစံနဲ့ နောက်ခံအရောင်</label>
+    <div class="row"><select id="shape"><option value="720x1280">9:16</option><option value="1280x720">16:9</option><option value="720x720">1:1</option></select><input id="bg" type="color" value="#0b1b45" aria-label="Background"></div>
+  </section>
+  <section class="glass" data-page="video" data-s="sub"><h2>Subtitle</h2>
+    <label for="subtext" data-en="Text spoken in the audio">အသံထဲမှာ ပြောတဲ့ စာ</label><textarea id="subtext"></textarea>
+    <button class="btn main" id="mksubs" data-en="Sync to voice">အသံနဲ့ ကိုက်အောင် ချိန်မယ်</button>
+    <label for="subs" data-en="start second | text (editable)">စမယ့်စက္ကန့် | စာ (ပြင်လို့ရ)</label><textarea id="subs"></textarea>
+    <button class="btn" id="tap">👆 နှိပ်ပြီး ကိုယ်တိုင်ချိန်မယ်</button><p id="tapline"></p>
+    
+<div class="row"><label><span data-en="Design">ဒီဇိုင်း</span><select id="fpreset"><option value="classic">Classic</option><option value="yellow" data-en="Bold yellow">YouTube အဝါ</option><option value="neon">Neon</option><option value="sticker">Sticker</option><option value="cinema">Cinema</option></select></label><label><span data-en="Font">Font</span><select id="ffont"><option value="600|Noto Sans Myanmar">Noto Sans</option><option value="900|Noto Sans Myanmar">Noto Sans Black</option><option value="700|Noto Serif Myanmar">Noto Serif</option><option value="700|Padauk">Padauk</option></select></label></div>
+<div class="row"><label><span data-en="Appear">ပေါ်လာပုံ</span><select id="fin"><option value="fade" data-en="Fade">မှိန်ပြီးလင်း</option><option value="up" data-en="From below">အောက်ကနေ</option><option value="down" data-en="From above">အပေါ်ကနေ</option><option value="side" data-en="From side">ဘေးကနေ</option><option value="zoom" data-en="Zoom">ချဲ့</option><option value="pop" data-en="Pop">ခုန်ပေါ်</option><option value="wipe" data-en="Wipe">ဖြန့်ပြ</option><option value="none" data-en="None">မသုံး</option></select></label><label><span data-en="Disappear">ပျောက်သွားပုံ</span><select id="fout"><option value="fade" data-en="Fade">မှိန်ပြီးလင်း</option><option value="up" data-en="From below">အောက်ကနေ</option><option value="down" data-en="From above">အပေါ်ကနေ</option><option value="side" data-en="From side">ဘေးကနေ</option><option value="zoom" data-en="Zoom">ချဲ့</option><option value="pop" data-en="Pop">ခုန်ပေါ်</option><option value="wipe" data-en="Wipe">ဖြန့်ပြ</option><option value="none" data-en="None">မသုံး</option></select></label></div>
+<label><span data-en="Effect duration">Effect ကြာချိန်</span><input id="fdur" type="range" min="0.1" max="0.8" step="0.05" value="0.25"></label>
+<div class="row"><label class="check"><input id="fkar" type="checkbox"> <span data-en="Progress highlight">စာလိုက်အရောင်ပြောင်း</span></label><input id="fhi" type="color" value="#facc15" aria-label="Highlight colour"></div>
+    <div class="row"><label><span data-en="Size">အရွယ်</span><input id="fsize" type="range" min="3" max="9" step="0.5" value="5"></label><label><span data-en="Colour">အရောင်</span><input id="fcolor" type="color" value="#ffffff"></label></div>
+    <div class="row"><select id="fpos" aria-label="Position"><option value="bottom" data-en="Bottom">အောက်</option><option value="middle" data-en="Middle">အလယ်</option><option value="top" data-en="Top">အပေါ်</option></select><label class="check"><input id="fbox" type="checkbox" checked> <span data-en="Dark box">နောက်ခံအကွက်</span></label></div>
+    <button class="btn" id="srt" data-en="Save .srt file">.srt ဖိုင် သိမ်းမယ်</button>
+  </section>
+  <section class="glass" data-page="video" data-s="out"><h2 data-en="Timing">အချိန်နဲ့ အသံ ညှိ</h2><div class="row"><label><span data-en="Start (sec)">စမယ့် စက္ကန့်</span><input id="start" type="number" min="0" step="0.1" value="0"></label><label><span data-en="End (sec)">ဆုံးမယ့် စက္ကန့်</span><input id="end" type="number" min="0" step="0.1" value="0"></label></div>
+    <label class="check"><input id="auto" type="checkbox" checked> <span data-en="Match video length to voice">Video အရှည်ကို အသံအတိုင်းထား</span></label>
+    <label><span data-en="Voice starts at (sec)">အသံစမယ့် စက္ကန့်</span> <b id="o1">0</b><input id="offset" type="range" min="0" max="30" step="0.1" value="0"></label>
+    <label><span data-en="Voice speed">အသံအမြန်နှုန်း</span> <b id="o2">1</b><input id="rate" type="range" min="0.5" max="2" step="0.01" value="1"></label>
+    <label><span data-en="Original audio volume">မူရင်းအသံ အကျယ်</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.1"></label>
+    <div class="row"><button class="btn" id="fit" data-en="Fit length">အရှည် ညှိမယ်</button><button class="btn" id="preview" data-en="Preview">စမ်းကြည့်မယ်</button></div>
+  </section>
+  <section class="glass" data-page="video" data-s="out"><h2 data-en="Export">ထုတ်ယူ</h2><label class="check"><input id="vsnow" type="checkbox"> <span data-en="Falling snow on video">Video ပေါ်မှာ နှင်းကျ effect</span></label>
+    <button class="btn main" id="export" data-en="Export video">Video ထုတ်မယ်</button>
+    <button class="btn main" id="dl" hidden data-en="Save video">Video သိမ်းမယ်</button>
+  </section>
+  <section class="glass" data-page="profile"><h2>Profile</h2>
     <img id="avatar" alt="" hidden><p id="who"></p>
-    <label for="pname">နာမည်</label><input id="pname" maxlength="30" placeholder="နာမည်">
-    <label for="photo">ပုံ</label><input id="photo" type="file" accept="image/*">
-    <button class="btn main" id="saveme">Profile သိမ်းမယ်</button>
-    <label for="pin">Worker link (ဝှက်ထားသည်)</label>
-    <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN ၆ လုံး">
-    <button class="btn" id="show">ကြည့်မယ်</button>
-    <div id="link" hidden><input id="api" type="url" aria-label="Worker link" placeholder="Worker link"><button class="btn main" id="savelink">သိမ်းမယ်</button></div>
-    <button class="btn" id="test">ချိတ်ဆက်မှု စစ်မယ်</button>
-    <button class="btn" id="keys">Key စစ်မယ်</button><div id="keylist"></div>
-    <button class="btn" id="install" hidden>App Install လုပ်မယ်</button>
+    <label for="pname" data-en="Name">နာမည်</label><input id="pname" maxlength="30">
+    <label for="photo" data-en="Photo">ပုံ</label><input id="photo" type="file" accept="image/*">
+    <button class="btn main" id="saveme" data-en="Save profile">Profile သိမ်းမယ်</button>
+    <label for="pin" data-en="Worker link (hidden)">Worker link (ဝှက်ထားသည်)</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN">
+    <button class="btn" id="show" data-en="Show">ကြည့်မယ်</button>
+    <div id="link" hidden><input id="api" type="url" aria-label="Worker link" placeholder="Worker link"><button class="btn main" id="savelink" data-en="Save">သိမ်းမယ်</button></div>
+    <button class="btn" id="test" data-en="Test connection">ချိတ်ဆက်မှု စစ်မယ်</button>
+    <button class="btn" id="keys" data-en="Check keys">Key စစ်မယ်</button><div id="keylist"></div>
+    <button class="btn" id="install" hidden data-en="Install app">App Install လုပ်မယ်</button>
     <button class="btn main" id="logout">Logout</button>
   </section>
 </main>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Login" hidden>
   <div class="card"><img src="icon-192.png" alt=""><h2>Login</h2>
     <label for="email">Email</label><input id="email" type="email" placeholder="Email" autocomplete="email">
-    <button class="btn main" id="login">Login ဝင်မယ်</button>
-    <a class="btn" id="ask" target="_blank" rel="noopener">Telegram ကနေ ဝင်ခွင့်တောင်းမယ်</a>
+    <button class="btn main" id="otp" data-en="Send code to Telegram">Telegram ကို Code ပို့မယ်</button>
+    <div id="codebox" hidden><label for="code" data-en="6-digit code">Code ၆ လုံး</label><input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <button class="btn main" id="login" data-en="Log in">Login ဝင်မယ်</button></div>
+    <a class="btn" id="ask" target="_blank" rel="noopener" data-en="Request access on Telegram">Telegram ကနေ ဝင်ခွင့်တောင်းမယ်</a>
   </div>
 </div>
 <audio id="a"></audio>
 <nav class="glass">
-  <button data-tab="get"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M8 11h8M8 15h8"/></svg>စာထုတ်</button>
-  <button data-tab="text"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>စာသား</button>
-  <button data-tab="voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>အသံ</button>
-  <button data-tab="video"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Video</button>
-  <button data-tab="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>History</button>
+  <button data-tab="get"><svg class="ic ic-link" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="10"/><g class="m"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></g></svg><span data-en="Link">စာထုတ်</span></button>
+  <button data-tab="text"><svg class="ic ic-text" viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M6 3h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M6 3h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3v5h5"/><path class="w" pathLength="1" d="M8 10h3M8 13.5h8M8 17h6"/></svg><span data-en="Text">စာသား</span></button>
+  <button data-tab="voice"><svg class="ic ic-voice" viewBox="0 0 24 24" aria-hidden="true"><rect class="d" x="8.5" y="2.5" width="7" height="12" rx="3.5"/><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/><path class="v" d="M2.5 8v4"/><path class="v v2" d="M21.500 8v4"/></svg><span data-en="Voice">အသံ</span></button>
+  <button data-tab="video"><svg class="ic ic-video" viewBox="0 0 24 24" aria-hidden="true"><rect class="d" x="2.5" y="5" width="19" height="14" rx="4"/><rect x="2.5" y="5" width="19" height="14" rx="4"/><path class="p" d="M10 9l5.5 3-5.500 3z"/></svg>Video</button>
+  <button data-tab="history"><svg class="ic ic-history" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="9"/><path d="M3.500 9A9 9 0 1 1 3 12M3.500 4v5h5"/><path class="h" d="M12 12V7"/><path d="M12 12l3.500 2"/></svg>History</button>
 </nav>
 <script>
 const $ = (id) => document.getElementById(id);
-let previous = "", timer, pending = "";
+let previous = "", timer;
 const DEFAULT_API = "https://video.pca-game-store.workers.dev";
 const apiLink = () => localStorage.getItem("api") || DEFAULT_API;
+let ui = localStorage.getItem("ui") || "my";
+const T = (my, en) => (ui === "en" ? en : my);
+const initData = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
+if (initData) sessionStorage.setItem("tg", "1");
+const inTelegram = !!initData || sessionStorage.getItem("tg") === "1";
+
+function applyLang() {
+  document.documentElement.lang = ui;
+  $("ui").textContent = ui === "my" ? "EN" : "မြန်";
+  document.querySelectorAll("[data-en]").forEach((el) => {
+    el.dataset.my ??= el.textContent;
+    el.textContent = T(el.dataset.my, el.dataset.en);
+  });
+  document.querySelectorAll("[data-ph]").forEach((el) => {
+    el.dataset.myph ??= el.placeholder;
+    el.placeholder = T(el.dataset.myph, el.dataset.ph);
+  });
+  paintVoices();
+  renderHistory();
+  if (token()) loadUsage();
+}
+$("ui").onclick = () => { ui = ui === "my" ? "en" : "my"; localStorage.setItem("ui", ui); applyLang(); };
 
 function toast(text, value) {
   clearTimeout(timer);
@@ -185,7 +280,6 @@ function toast(text, value) {
   $("spin").hidden = value >= 100;
   if (value >= 100) timer = setTimeout(() => $("toast").hidden = true, 3000);
 }
-
 let beeper;
 addEventListener("pointerdown", () => { beeper ||= new AudioContext(); beeper.resume(); });
 function beep(bad) {
@@ -200,78 +294,195 @@ function beep(bad) {
     o.stop(t + 0.14);
   });
 }
-
 function notify(text, bad) {
   beep(bad);
   const d = document.createElement("div");
-  d.className = bad ? "note bad" : "note";
-  d.textContent = new Date().toLocaleTimeString() + " — " + text;
+  d.className = bad ? "nrow bad" : "nrow";
+  const msg = document.createElement("span"), when = document.createElement("small"), x = document.createElement("button");
+  msg.textContent = text;
+  when.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  x.textContent = "✕";
+  x.setAttribute("aria-label", "Remove");
+  x.onclick = () => d.remove();
+  d.append(msg, when, x);
   $("notes").prepend(d);
   while ($("notes").children.length > 20) $("notes").lastChild.remove();
   $("bell").classList.add("on");
   toast(text, 100);
 }
 
+const token = () => localStorage.getItem("token") || "";
+const myEmail = () => localStorage.getItem("email") || "";
 async function call(body, api = apiLink()) {
-  if (!api.startsWith("https://")) throw new Error("Worker link (https) ထည့်ပါ");
+  if (!api.startsWith("https://")) throw new Error("Worker link (https)");
+  const form = body instanceof FormData;
   const res = await fetch(api, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(90000),
+    headers: { ...(!form && { "Content-Type": "application/json" }), ...(token() && { Authorization: "Bearer " + token() }) },
+    body: form ? body : JSON.stringify(body),
+    signal: AbortSignal.timeout(120000),
   });
+  if (res.status === 401) { localStorage.removeItem("token"); showAuth(); }
   if (!res.ok) throw new Error((await res.text()).slice(0, 200));
   return res;
 }
+const api = async (body) => (await call(body)).json();
+function formOf(fields, blob) {
+  const f = new FormData();
+  Object.entries(fields).forEach(([k, v]) => f.append(k, v));
+  f.append("file", blob, fields.name || "file");
+  return f;
+}
 
-function count() { $("count").textContent = $("text").value.length + " / 20000"; }
-function setText(t) { previous = $("text").value; $("text").value = t.slice(0, 20000); count(); }
+// ---------- Text (စာသား နဲ့ အသံ tab နှစ်ခုလုံး တူညီ) ----------
+function count() {
+  const n = $("text").value.length;
+  $("count").textContent = n + " / 20000";
+  $("vcount").textContent = n + " / 3000";
+}
+function putText(t) { $("text").value = $("vtext").value = t; count(); }
+function setText(t) { previous = $("text").value; putText(t.slice(0, 20000)); }
+$("text").oninput = () => putText($("text").value);
+$("vtext").oninput = () => putText($("vtext").value);
+function need() {
+  const t = $("text").value.trim();
+  if (!t) throw new Error(T("စာသား အရင်ထည့်ပါ", "Enter some text first"));
+  return t;
+}
+
+// ---------- အသံ / Model ----------
+const PREBUILT = "Zephyr Puck Charon Kore Fenrir Leda Orus Aoede Callirrhoe Autonoe Enceladus Iapetus Umbriel Algieba Despina Erinome Algenib Rasalgethi Laomedeia Achernar Alnilam Schedar Gacrux Pulcherrima Achird Zubenelgenubi Vindemiatrix Sadachbia Sadaltager Sulafat".split(" ");
+const NEWS = "clear news anchor, slightly fast", STORY = "warm storyteller, speaking slowly";
+const PRESETS = [
+  ["Nilar (မ)", "Kore", ""], ["Thiha (ကျား)", "Puck", ""],
+  ["Nilar News", "Kore", NEWS], ["Thiha News", "Puck", NEWS],
+  ["Story (F)", "Kore", STORY], ["Story (M)", "Puck", STORY],
+  ["Cartoon", "Leda", "playful cartoon character, high pitch"], ["Deep", "Charon", "deep low pitch, calm"],
+];
+let prof = {}, items = [], models = { tts: ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"], text: ["gemini-3.8-flash"] };
+
+function options(select, list) {
+  const old = select.value;
+  select.replaceChildren(...list.map(([value, label]) => new Option(label, value)));
+  if (list.some(([value]) => value === old)) select.value = old;
+}
+const custom = () => prof.voices || [];
+const allVoices = () => [...PRESETS, ...custom().map((c) => ["★ " + c.name, c.voice, c.style]), ...PREBUILT.map((v) => [v, v, ""])];
+function paintVoices() {
+  options($("voice"), allVoices().map((v, i) => [String(i), v[0]]));
+  options($("cbase"), PREBUILT.map((v) => [v, v]));
+  const tts = [...new Set([...models.tts, ...(prof.models || []).filter((m) => m.includes("tts"))])];
+  const text = [...new Set([...models.text, ...(prof.models || []).filter((m) => !m.includes("tts"))])];
+  options($("vmodel"), tts.map((m) => [m, m.includes("lite") ? m + T(" (မြန်မာစာ မရ)", " (no Burmese)") : m]));
+  options($("tmodel"), text.map((m) => [m, m]));
+}
+function restoreModels() {
+  $("vmodel").value = localStorage.getItem("vmodel") || "gemini-3.8-flash-tts";
+  $("tmodel").value = localStorage.getItem("tmodel") || "gemini-3.8-flash";
+}
+$("vmodel").onchange = () => localStorage.setItem("vmodel", $("vmodel").value);
+$("tmodel").onchange = () => localStorage.setItem("tmodel", $("tmodel").value);
+
+async function saveProfile(change) {
+  const next = { ...prof, ...change };
+  await api({ action: "profile", profile: next });
+  prof = next;
+  paintMe();
+  paintVoices();
+}
+$("cadd").onclick = () => run(T("အသံ ထည့်ခြင်း", "Adding voice"), async () => {
+  const name = $("cname").value.trim();
+  if (!name) throw new Error(T("အသံနာမည် ထည့်ပါ", "Enter a voice name"));
+  await saveProfile({ voices: [...custom(), { name, voice: $("cbase").value, style: $("cstyle").value.trim() }] });
+  $("voice").value = String(PRESETS.length + custom().length - 1);
+  $("cname").value = $("cstyle").value = "";
+}, $("cadd"));
+$("cdel").onclick = () => run(T("အသံ ဖျက်ခြင်း", "Removing voice"), async () => {
+  const i = $("voice").value - PRESETS.length;
+  if (!custom()[i]) throw new Error(T("★ ပါတဲ့ အသံကို ရွေးပါ", "Select a ★ voice first"));
+  await saveProfile({ voices: custom().filter((_, n) => n !== i) });
+}, $("cdel"));
+$("madd").onclick = () => run(T("Model ထည့်ခြင်း", "Adding model"), async () => {
+  const m = $("cmodel").value.trim().toLowerCase();
+  if (!/^gemini-[a-z0-9.-]+$/.test(m)) throw new Error("gemini-...");
+  await saveProfile({ models: [...new Set([...(prof.models || []), m])] });
+  $(m.includes("tts") ? "vmodel" : "tmodel").value = m;
+  $("cmodel").value = "";
+}, $("madd"));
+
+async function speech(text) {
+  const [, voice, style] = allVoices()[$("voice").value];
+  const out = await api({ action: "voice", text, voice, style, model: $("vmodel").value });
+  const data = out.steps?.flatMap((x) => x.content || []).filter((c) => c.type === "audio").pop()?.data;
+  if (!data) throw new Error(T("အသံ မရပါ", "No audio returned"));
+  loadUsage();
+  return new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type: "audio/wav" });
+}
+function playBlob(blob) {
+  const p = $("player");
+  URL.revokeObjectURL(p.src);
+  p.src = URL.createObjectURL(blob);
+  p.hidden = false;
+  p.play().catch(() => {});
+}
+// နမူနာ: စာရဲ့ အစ စာလုံး ၈၀ ပဲ ထုတ်တယ်။ တစ်ခါထုတ်ပြီးသား အသံ ထပ်နားထောင်ရင် quota မကုန်ပါ
+const samples = new Map();
+$("sample").onclick = () => run(T("နမူနာ အသံ", "Sample"), async () => {
+  const text = $("text").value.trim().slice(0, 80) || "မင်္ဂလာပါ။ ဒါက အသံနမူနာ ဖြစ်ပါတယ်။";
+  const key = [$("vmodel").value, ...allVoices()[$("voice").value].slice(1), text].join("|");
+  if (!samples.has(key)) samples.set(key, await speech(text));
+  $("mp3").hidden = true;
+  playBlob(samples.get(key));
+}, $("sample"));
 
 const actions = {
   async transcript() {
     const url = $("url").value.trim();
-    if (!url) throw new Error("Link ထည့်ပါ");
-    let data = await (await call({ action: "transcript", url })).json();
+    if (!url) throw new Error(T("Link ထည့်ပါ", "Enter a link"));
+    let data = await api({ action: "transcript", url });
     const jobId = data.jobId;
     for (let i = 0; jobId && i < 60 && !data.content && data.status !== "failed"; i++) {
       await new Promise((r) => setTimeout(r, 3000));
-      data = await (await call({ action: "job", jobId })).json();
+      data = await api({ action: "job", jobId });
     }
-    if (!data.content) throw new Error("Transcript မရပါ");
+    if (!data.content) throw new Error(T("Transcript မရပါ", "No transcript"));
     setText(data.content);
     tab("text");
+    loadUsage();
     await saveHistory(data.content);
   },
   async translate() { await ai("translate"); },
   async recap() { await ai("recap"); },
   async voice() {
-    const res = await call({ action: "voice", text: need(), voice: $("voice").value });
-    const p = $("player");
-    URL.revokeObjectURL(p.src);
-    const out = await res.json();
-    const data = out.steps?.flatMap((x) => x.content || []).filter((c) => c.type === "audio").pop()?.data;
-    if (!data) throw new Error("အသံ မရပါ");
-    const audio = new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type: "audio/wav" });
-    p.src = URL.createObjectURL(audio);
-    $("a").src = p.src;
-    p.hidden = false;
-    $("mp3").href = p.src;
+    const text = need();
+    if (text.length > 3000) throw new Error(T("အသံထုတ်ရင် စာလုံး ၃၀၀၀ အထိပဲ ရပါတယ်", "Max 3000 characters for speech"));
+    const audio = await speech(text);
+    playBlob(audio);
+    await setVoice(audio, text);
+    $("mp3").onclick = () => run(T("အသံ သိမ်းခြင်း", "Saving audio"), async () => saveFile(await toMp3(audio), "voice.mp3"), $("mp3"));
     $("mp3").hidden = false;
-    p.play().catch(() => {});
     await saveHistory(audio, "audio");
   },
 };
-
-function need() {
-  const t = $("text").value.trim();
-  if (!t) throw new Error("စာသား အရင်ထည့်ပါ");
-  return t;
+async function ai(action) {
+  const data = await api({ action, text: need(), lang: $("lang").value, tone: $("tone").value, model: $("tmodel").value });
+  setText(data.content);
+  loadUsage();
+  await saveHistory(data.content);
 }
 
-async function ai(action) {
-  const data = await (await call({ action, text: need(), lang: $("lang").value })).json();
-  setText(data.content);
-  await saveHistory(data.content);
+// Telegram ထဲဆိုရင် chat ကို ပို့၊ browser ဆိုရင် download
+async function saveFile(blob, name) {
+  if (inTelegram) {
+    await call(formOf({ action: "send", name }, blob));
+    notify(T("Telegram bot chat ထဲ ပို့ပြီးပါပြီ", "Sent to your bot chat"));
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 
 function tab(name) {
@@ -281,11 +492,9 @@ function tab(name) {
   if (name === "history") renderHistory();
   $("link").hidden = true;
   $("pin").value = $("api").value = "";
-  $("who").textContent = localStorage.getItem("email") || "";
   paintMe();
 }
 document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => tab(b.dataset.tab));
-tab("get");
 
 const sw = "serviceWorker" in navigator ? navigator.serviceWorker : null;
 sw?.register("sw.js").catch(() => {});
@@ -298,164 +507,146 @@ let installEvent;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; $("install").hidden = false; });
 $("install").onclick = async () => { await installEvent.prompt(); $("install").hidden = true; };
 
-async function run(label, task) {
-  const source = window.event?.currentTarget;
+let busy = false;
+async function run(label, task, source) {
+  if (busy) return;
+  busy = true;
   const box = document.createElement("div");
   box.className = "gen";
   box.innerHTML = "<progress max=\"100\"></progress><b></b>";
-  if (source instanceof HTMLButtonElement) (source.closest(".row") || source).after(box);
+  if (source) (source.closest(".row") || source).after(box);
   const show = (n) => { box.firstChild.value = n; box.lastChild.textContent = Math.round(n) + "%"; };
-  show(10);
   if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
-  const buttons = document.querySelectorAll("[data-do], #test, #keys, #saveme, #login, #show, #savelink, #export, #preview, #hist");
-  const wait = /စာထုတ်|ဘာသာပြန်|Recap/.test(label);
-  $("skel").hidden = !wait; $("text").hidden = wait;
+  const buttons = document.querySelectorAll("[data-do], #sample, #test, #keys, #saveme, #otp, #login, #show, #savelink, #export, #preview, #mksubs, #srt");
   buttons.forEach((x) => x.disabled = true);
   let value = 10;
-  toast(label, value);
+  show(value); toast(label, value);
   const tick = setInterval(() => { value += (92 - value) / 8; toast(label, value); show(value); }, 600);
-  try { await task(); clearInterval(tick); notify(label + " ပြီးပါပြီ"); alertAway(label + " ပြီးပါပြီ"); }
-  catch (e) { clearInterval(tick); notify(label + " မရပါ: " + e.message, true); alertAway(label + " မရပါ"); }
+  try {
+    await task();
+    notify(label + T(" ပြီးပါပြီ", " done"));
+    alertAway(label + T(" ပြီးပါပြီ", " done"));
+  } catch (e) {
+    notify(label + T(" မရပါ: ", " failed: ") + e.message, true);
+    alertAway(label + T(" မရပါ", " failed"));
+  }
+  clearInterval(tick);
   show(100); setTimeout(() => box.remove(), 1200);
-  $("skel").hidden = true; $("text").hidden = false;
   buttons.forEach((x) => x.disabled = false);
+  busy = false;
 }
+const LABELS = { transcript: ["စာထုတ်ခြင်း", "Transcript"], translate: ["ဘာသာပြန်ခြင်း", "Translation"], recap: ["Recap", "Recap"], voice: ["အသံထုတ်ခြင်း", "Speech"] };
+document.querySelectorAll("[data-do]").forEach((b) => b.onclick = () => run(T(...LABELS[b.dataset.do]), actions[b.dataset.do], b));
 
-const labels = { transcript: "စာထုတ်ခြင်း", translate: "ဘာသာပြန်ခြင်း", recap: "Recap", voice: "အသံထုတ်ခြင်း" };
-document.querySelectorAll("[data-do]").forEach((b) => b.onclick = () => {
-  const name = b.dataset.do;
-  run(labels[name], actions[name]);
-});
-
-$("test").onclick = () => run("ချိတ်ဆက်မှု", () => call({ action: "ping" }));
+$("test").onclick = () => run(T("ချိတ်ဆက်မှု", "Connection"), () => call({ action: "ping" }), $("test"));
 $("bell").onclick = () => { $("panel").hidden = !$("panel").hidden; $("bell").classList.remove("on"); scrollTo(0, 0); };
 $("clear").onclick = () => $("notes").replaceChildren();
-$("text").oninput = count;
 $("paste").onclick = async () => {
   try { setText(await navigator.clipboard.readText()); }
-  catch { notify("Paste ခွင့်မရပါ၊ လက်နဲ့ ထည့်ပါ", true); }
+  catch { notify(T("Paste ခွင့်မရပါ၊ လက်နဲ့ ထည့်ပါ", "Paste blocked, type or long-press"), true); }
 };
-$("save").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([$("text").value], { type: "text/plain" }));
-  a.download = "text.txt";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-$("copy").onclick = () => navigator.clipboard.writeText($("text").value).then(() => notify("ကူးပြီးပါပြီ"));
-$("undo").onclick = () => { [previous, $("text").value] = [$("text").value, previous]; count(); };
+$("save").onclick = () => run(T("စာ သိမ်းခြင်း", "Saving text"), () => saveFile(new Blob([need()], { type: "text/plain;charset=utf-8" }), "text.txt"), $("save"));
+$("copy").onclick = () => navigator.clipboard.writeText($("text").value).then(() => notify(T("ကူးပြီးပါပြီ", "Copied")));
+$("undo").onclick = () => { const now = $("text").value; putText(previous); previous = now; };
 
-// ---------- Login / History ----------
-function token() {
-  const email = pending || localStorage.getItem("email");
-  if (!email) throw new Error("Login ဝင်ပါ");
-  return email;
+// ---------- API usage ----------
+async function loadUsage() {
+  try {
+    const u = await api({ action: "usage" });
+    $("usage").textContent = T("ဒီနေ့ · ", "Today · ") + `TTS ${u.tts} · AI ${u.ai} · Transcript ${u.sup}` + (u.supa ? ` · Supadata ${u.supa}` : "");
+  } catch { $("usage").textContent = "API —"; }
 }
-function meKey() { return "profile:" + localStorage.getItem("email"); }
-function profile() { return JSON.parse(localStorage.getItem(meKey()) || "{}"); }
+$("usage").onclick = () => { if (token()) loadUsage(); };
+
+// ---------- Profile ----------
 function paintMe() {
-  const p = profile();
-  $("pname").value = p.name || "";
-  $("avatar").hidden = !p.photo;
-  if (p.photo) $("avatar").src = p.photo;
+  $("who").textContent = myEmail();
+  $("pname").value = prof.name || "";
+  $("avatar").hidden = !prof.photo;
   paintMe.icon ||= $("me").innerHTML;
   $("me").innerHTML = paintMe.icon;
-  if (!p.photo) return;
+  if (!prof.photo) return;
+  $("avatar").src = prof.photo;
   const img = new Image();
   img.alt = "";
-  img.src = p.photo;
+  img.src = prof.photo;
   $("me").replaceChildren(img);
-}
-function saveProfile(change) {
-  localStorage.setItem(meKey(), JSON.stringify({ ...profile(), ...change }));
-  paintMe();
 }
 function shrink(file) {
   return new Promise((ok, no) => {
-    const img = new Image(), url = URL.createObjectURL(file), reader = new FileReader();
+    const img = new Image(), reader = new FileReader();
     reader.onload = () => { img.src = reader.result; };
-    reader.onerror = img.onerror = () => no(new Error("ပုံ ဖွင့်မရပါ"));
+    reader.onerror = img.onerror = () => no(new Error(T("ပုံ ဖွင့်မရပါ", "Cannot open image")));
     img.onload = () => {
       const c = document.createElement("canvas"), side = Math.min(img.width, img.height);
       c.width = c.height = 192;
       c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 192, 192);
       ok(c.toDataURL("image/jpeg", 0.85));
     };
-    URL.revokeObjectURL(url);
     reader.readAsDataURL(file);
   });
 }
+$("saveme").onclick = () => run(T("Profile သိမ်းခြင်း", "Saving profile"), async () => {
+  const file = $("photo").files[0];
+  const change = { name: $("pname").value.trim() };
+  if (file) change.photo = await shrink(file);
+  await saveProfile(change);
+  $("photo").value = "";
+}, $("saveme"));
+
+// ---------- Login ----------
 function showAuth() {
-  paintMe();
-  const out = !localStorage.getItem("email");
+  const out = !token();
   $("auth").hidden = !out;
   document.querySelectorAll("header, main, nav").forEach((x) => x.inert = out);
 }
+function signedIn(user) {
+  localStorage.setItem("email", user.email);
+  localStorage.setItem("token", user.token);
+  showAuth();
+}
+$("otp").onclick = () => run(T("Code ပို့ခြင်း", "Sending code"), async () => {
+  await api({ action: "otp", email: $("email").value });
+  $("codebox").hidden = false;
+}, $("otp"));
 $("login").onclick = () => run("Login", async () => {
-  pending = $("email").value.trim().toLowerCase();
-  try {
-    if (!pending) throw new Error("Email ထည့်ပါ");
-    await call({ action: "ping" });
-    localStorage.setItem("email", pending);
-    showAuth();
-    tab("get");
-  } catch (e) { localStorage.removeItem("api"); throw e; }
-  finally { pending = ""; }
-});
+  signedIn(await api({ action: "login", email: $("email").value, code: $("code").value }));
+  $("code").value = "";
+  tab("get");
+  await sync();
+}, $("login"));
 $("logout").onclick = () => {
   localStorage.removeItem("email");
+  localStorage.removeItem("token");
   location.reload();
 };
-showAuth();
 $("ask").href = apiLink().replace(/\/+$/, "") + "/bot";
 
-$("keys").onclick = () => run("Key စစ်ခြင်း", async () => {
+$("keys").onclick = () => run(T("Key စစ်ခြင်း", "Key check"), async () => {
   $("keylist").replaceChildren();
-  const list = await (await call({ action: "keys" })).json();
+  const list = await api({ action: "keys" });
   $("keylist").replaceChildren(...list.map((k) => {
     const p = document.createElement("p");
     p.className = k.ok ? "note" : "note bad";
     p.textContent = k.name + " : " + (k.ok ? "Active" : "Error") + (k.note ? " (" + k.note + ")" : "");
     return p;
   }));
-});
-$("saveme").onclick = () => run("Profile သိမ်းခြင်း", async () => {
-  const file = $("photo").files[0];
-  const change = { name: $("pname").value.trim() };
-  if (file) change.photo = await shrink(file);
-  saveProfile(change);
-  $("photo").value = "";
-});
-
-// Telegram Mini App auto login
-const initData = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
-if (initData) run("Telegram Login", async () => {
-  const res = await fetch(apiLink(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "tglogin", initData }) });
-  if (!res.ok) {
-    localStorage.removeItem("email");
-    showAuth();
-    throw new Error((await res.text()).slice(0, 200));
-  }
-  const user = await res.json();
-  localStorage.setItem("email", user.email);
-  const p = profile();
-  saveProfile({ name: p.name || user.name, photo: p.photo || user.photo });
-  showAuth();
-});
+}, $("keys"));
 $("show").onclick = () => run("PIN", async () => {
   await call({ action: "pin", pin: $("pin").value });
   $("pin").value = "";
   $("api").value = apiLink();
   $("link").hidden = false;
-});
-$("savelink").onclick = () => run("Link သိမ်းခြင်း", async () => {
-  const api = $("api").value.trim();
-  await call({ action: "ping" }, api);
-  localStorage.setItem("api", api);
+}, $("show"));
+$("savelink").onclick = () => run(T("Link သိမ်းခြင်း", "Saving link"), async () => {
+  const link = $("api").value.trim();
+  await call({ action: "ping" }, link);
+  localStorage.setItem("api", link);
   $("link").hidden = true;
   $("api").value = "";
-});
+}, $("savelink"));
 
+// ---------- History: စာ/အသံ က server၊ Video က ဒီဖုန်းထဲ ----------
 let dbPromise;
 const db = () => dbPromise ||= new Promise((ok, no) => {
   const q = indexedDB.open("vvs", 1);
@@ -468,32 +659,25 @@ async function store(mode, fn) {
   const q = fn(t.objectStore("h"));
   return new Promise((ok, no) => { t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); });
 }
-const mine = () => store("readonly", (h) => h.index("user").getAll(localStorage.getItem("email")));
-const KINDS = { text: ["စာသား", "txt"], audio: ["အသံ", "wav"], video: ["Video", "mp4"] };
+const mine = () => store("readonly", (h) => h.index("user").getAll(myEmail()));
+const KINDS = { text: ["စာသား", "Text", "txt"], audio: ["အသံ", "Audio", "wav"], video: ["Video", "Video", "mp4"] };
+
+async function upload(kind, blob, preview, at) {
+  const out = await api(formOf({ action: "hput", kind, preview, at }, blob));
+  items = out.history;
+}
 async function saveHistory(data, kind = "text") {
   try {
     const blob = kind === "text" ? new Blob([data], { type: "text/plain;charset=utf-8" }) : data;
     const preview = (kind === "text" ? data : $("text").value).slice(0, 60);
-    await store("readwrite", (h) => h.add({ user: localStorage.getItem("email"), kind, blob, preview, at: Date.now() }));
-    for (const old of (await mine()).slice(0, -20)) await store("readwrite", (h) => h.delete(old.id));
-  } catch { notify("History မသိမ်းနိုင်ပါ (ဖုန်း storage စစ်ပါ)", true); }
-}
-function download(item, bar) {
-  const reader = new FileReader();
-  bar.hidden = false;
-  bar.value = 0;
-  reader.onprogress = (e) => { if (e.lengthComputable) bar.value = (e.loaded / e.total) * 100; };
-  reader.onerror = () => notify("Download မရပါ", true);
-  reader.onload = () => {
-    bar.value = 100;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([reader.result], { type: item.blob.type }));
-    const ext = item.blob.type.includes("webm") ? "webm" : KINDS[item.kind][1];
-    a.download = item.kind + "-" + item.at + "." + ext;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  };
-  reader.readAsArrayBuffer(item.blob);
+    if (kind !== "video") await upload(kind, blob, preview, Date.now());
+    else {
+      await store("readwrite", (h) => h.add({ user: myEmail(), kind, blob, preview, at: Date.now() }));
+      const videos = (await mine()).filter((x) => x.kind === "video");
+      for (const old of videos.slice(0, -5)) await store("readwrite", (h) => h.delete(old.id));
+    }
+    renderHistory();
+  } catch (e) { notify(T("History မသိမ်းနိုင်ပါ: ", "History not saved: ") + e.message, true); }
 }
 function button(label, onclick) {
   const b = document.createElement("button");
@@ -502,118 +686,806 @@ function button(label, onclick) {
   b.onclick = onclick;
   return b;
 }
+const guard = (fn) => async () => { try { await fn(); } catch (e) { notify(e.message, true); } };
+let drawing = 0;
 async function renderHistory() {
-  const items = (await mine().catch(() => [])).reverse();
+  const turn = ++drawing;
+  const local = (await mine().catch(() => [])).filter((x) => x.kind === "video");
+  if (turn !== drawing) return;
+  const all = [...items, ...local].sort((a, b) => b.at - a.at);
   $("list").querySelectorAll("audio, video").forEach((m) => URL.revokeObjectURL(m.src));
-  $("list").replaceChildren(...items.map((item) => {
-    const box = document.createElement("div"), title = document.createElement("p"), row = document.createElement("div"), bar = document.createElement("progress");
+  $("list").replaceChildren(...all.map((item) => {
+    const box = document.createElement("div"), title = document.createElement("p"), row = document.createElement("div");
+    let cached = item.blob;
+    const blob = async () => (cached ||= await (await call({ action: "hget", id: item.id })).blob());
     box.className = "item";
-    title.textContent = KINDS[item.kind][0] + " | " + new Date(item.at).toLocaleString() + " | " + item.preview;
+    title.textContent = T(KINDS[item.kind][0], KINDS[item.kind][1]) + " | " + new Date(item.at).toLocaleString() + " | " + item.preview;
     row.className = "row";
-    bar.max = 100;
-    bar.hidden = true;
     row.append(
-      button("ကြည့်မယ်", async () => {
-        if (item.kind === "text") { setText(await item.blob.text()); return tab("text"); }
+      button(T("ကြည့်မယ်", "Open"), guard(async () => {
+        if (item.kind === "text") { setText(await (await blob()).text()); return tab("text"); }
         if (box.querySelector(item.kind)) return;
         const m = document.createElement(item.kind);
         m.controls = true;
         m.playsInline = true;
-        m.src = URL.createObjectURL(item.blob);
+        m.src = URL.createObjectURL(await blob());
+        if (item.kind === "audio") await setVoice(await blob(), "");
         box.append(m);
-      }),
-      button("Download", () => download(item, bar)),
-      button("ဖျက်မယ်", async () => { await store("readwrite", (h) => h.delete(item.id)); renderHistory(); }),
+      })),
+      button(inTelegram ? T("ပို့မယ်", "Send") : "Download", guard(async () => {
+        toast(T("ပြင်ဆင်နေပါတယ်", "Preparing"), 40);
+        const data = await blob();
+        const ext = data.type.includes("webm") ? "webm" : KINDS[item.kind][2];
+        await saveFile(data, item.kind + "-" + item.at + "." + ext);
+        toast("OK", 100);
+      })),
+      button(T("ဖျက်မယ်", "Delete"), guard(async () => {
+        if (item.blob) await store("readwrite", (h) => h.delete(item.id));
+        else items = (await api({ action: "hdel", id: item.id })).history;
+        renderHistory();
+      })),
     );
-    box.append(title, row, bar);
+    box.append(title, row);
     return box;
   }));
-  if (!items.length) $("list").textContent = "History မရှိသေးပါ";
+  if (!all.length) $("list").textContent = T("History မရှိသေးပါ", "No history yet");
 }
 
-// ---------- Video + Voice ----------
+// ---------- Server နဲ့ ညှိခြင်း ----------
+async function sync() {
+  const data = await api({ action: "load" });
+  prof = data.profile;
+  items = data.history;
+  // အရင် ဒီဖုန်းထဲမှာပဲ သိမ်းထားတဲ့ data ကို server ကို တစ်ခါ ရွှေ့
+  try {
+    const old = JSON.parse(localStorage.getItem("profile:" + myEmail()) || "null");
+    if (old) {
+      if (!prof.name && !prof.photo) await saveProfile(old);
+      localStorage.removeItem("profile:" + myEmail());
+    }
+    for (const x of (await mine()).filter((x) => x.kind !== "video")) {
+      await upload(x.kind, x.blob, x.preview, x.at);
+      await store("readwrite", (h) => h.delete(x.id));
+    }
+  } catch (e) { console.log(e); }
+  paintMe();
+  paintVoices();
+  restoreModels();
+  renderHistory();
+  loadUsage();
+  api({ action: "models" }).then((m) => {
+    if (m.tts.length) models.tts = m.tts;
+    if (m.text.length) models.text = m.text;
+    paintVoices();
+    restoreModels();
+  }).catch(() => {});
+}
+
+async function start() {
+  tab("get");
+  showAuth();
+  restoreModels();
+  try {
+    if (initData) {
+      const res = await fetch(apiLink(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "tglogin", initData }) });
+      if (res.ok) {
+        const user = await res.json();
+        signedIn(user);
+        await sync();
+        if (!prof.name && !prof.photo) await saveProfile({ name: user.name, photo: user.photo });
+        return;
+      }
+      if (!token()) throw new Error((await res.text()).slice(0, 200));
+    }
+    if (token()) await sync();
+  } catch (e) { notify(e.message, true); }
+}
+
+// ---------- Video + Voice + Subtitle ----------
 const v = $("v"), a = $("a"), cv = $("cv");
-let ac, out, vGain;
+let ac, out, voiceBlob = null, voiceInfo = null;
+
+// အသံကို စစ်ပြီး တိတ်နေတဲ့ နေရာတွေ ရှာ
+async function analyse(blob) {
+  const ctx = new OfflineAudioContext(1, 1, 24000);
+  const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const d = buf.getChannelData(0), step = Math.round(buf.sampleRate * 0.02), rms = [];
+  for (let i = 0; i < d.length; i += step) {
+    let sum = 0;
+    const end = Math.min(i + step, d.length);
+    for (let j = i; j < end; j++) sum += d[j] * d[j];
+    rms.push(Math.sqrt(sum / (end - i)));
+  }
+  const sorted = [...rms].sort((x, y) => x - y);
+  const limit = Math.max(0.004, sorted[Math.floor(sorted.length * 0.95)] * 0.08);
+  const first = rms.findIndex((x) => x > limit);
+  if (first < 0) return { duration: buf.duration, begin: 0, end: buf.duration, gaps: [] };
+  let last = rms.length - 1;
+  while (rms[last] <= limit) last--;
+  const gaps = [];
+  for (let i = first, from = -1; i <= last; i++) {
+    if (rms[i] <= limit) { if (from < 0) from = i; }
+    else if (from >= 0) {
+      if (i - from >= 6) gaps.push({ from: from * 0.02, to: i * 0.02 });
+      from = -1;
+    }
+  }
+  return { duration: buf.duration, begin: first * 0.02, end: Math.min(buf.duration, (last + 1) * 0.02), gaps };
+}
+
+const graphemes = (t) => [...new Intl.Segmenter("my").segment(t)].map((x) => x.segment);
+const wordsOf = (t) => [...new Intl.Segmenter("my", { granularity: "word" }).segment(t)].map((x) => x.segment);
+// စာကို subtitle တစ်ကြောင်းစာ အတိုလေးတွေ ခွဲ
+function splitText(text, max = 38) {
+  const lines = [];
+  for (const sentence of text.split(/(?<=[။၊!?！？。]|\.(?=\s))|\n+/)) {
+    let line = "";
+    for (const word of wordsOf(sentence.trim())) {
+      if (line && graphemes(line + word).length > max) { lines.push(line.trim()); line = ""; }
+      line += word;
+    }
+    const rest = line.trim();
+    if (rest) /^[။၊!?.]+$/.test(rest) && lines.length ? (lines[lines.length - 1] += rest) : lines.push(rest);
+  }
+  return lines;
+}
+
+// စာလုံးရေအချိုးနဲ့ ခန့်မှန်းပြီး အနီးဆုံး တိတ်ချိန်ဆီ ဆွဲကပ် (dynamic programming)
+function align(lines, info) {
+  const weight = lines.map((l) => graphemes(l.replace(/[\s။၊.,!?"'()]/g, "")).length + 1);
+  const total = weight.reduce((x, y) => x + y, 0);
+  const silent = info.gaps.reduce((s, g) => s + g.to - g.from, 0);
+  const speech = info.end - info.begin - silent;
+  // အသံထွက်ချိန်ကိုပဲ ရေတွက်တဲ့ အချိန် -> တကယ့်အချိန်
+  const real = (s) => {
+    let t = info.begin + s;
+    for (const g of info.gaps) { if (t <= g.from) break; t += g.to - g.from; }
+    return t;
+  };
+  let before = 0;
+  const gaps = info.gaps.map((g) => {
+    const at = g.from - info.begin - before;
+    before += g.to - g.from;
+    return { at, time: g.to, len: g.to - g.from };
+  });
+  let sum = 0;
+  const want = weight.slice(0, -1).map((w) => (sum += w) / total * speech);
+  // state: -1 = တိတ်ချိန်မသုံး၊ 0.. = gap နံပါတ်
+  let paths = [{ gap: -1, last: -1, cost: 0, times: [info.begin] }];
+  want.forEach((w, i) => {
+    const strong = /[။!?.]$/.test(lines[i]);
+    const options = [{ gap: -1, time: real(w), cost: strong ? 2.5 : 1.2 }];
+    gaps.forEach((g, n) => {
+      const off = (g.at - w) / 1.2;
+      if (Math.abs(off) < 3) options.push({ gap: n, time: g.time, cost: off * off - Math.min(g.len, 0.8) * (strong ? 3 : 1) });
+    });
+    paths = options.map((o) => {
+      let best = null;
+      for (const p of paths) {
+        if (o.gap >= 0 && o.gap <= p.last) continue;
+        if (o.time < p.times[p.times.length - 1] + 0.3) continue;
+        if (!best || p.cost < best.cost) best = p;
+      }
+      const from = best || paths.reduce((x, y) => (x.cost < y.cost ? x : y));
+      const time = best ? o.time : from.times[from.times.length - 1] + 0.3;
+      return { gap: o.gap, last: o.gap >= 0 ? o.gap : from.last, cost: from.cost + o.cost + (best ? 0 : 5), times: [...from.times, time] };
+    });
+  });
+  return paths.reduce((x, y) => (x.cost < y.cost ? x : y)).times;
+}
+
+const writeCues = (times, lines) => { $("subs").value = lines.map((l, i) => times[i].toFixed(2) + " | " + l).join("\n"); };
+function readCues() {
+  const cues = $("subs").value.split("\n").map((row) => {
+    const m = row.match(/^\s*([\d.]+)\s*\|(.*)$/);
+    return m && { at: +m[1], text: m[2].trim() };
+  }).filter((c) => c && c.text && Number.isFinite(c.at)).sort((x, y) => x.at - y.at);
+  const end = voiceInfo ? voiceInfo.end + 0.3 : Infinity;
+  return cues.map((c, i) => ({ ...c, to: cues[i + 1]?.at ?? end }));
+}
+
+async function makeSubs() {
+  if (!voiceBlob) throw new Error(T("အသံ အရင်ထုတ်ပါ (သို့) အသံဖိုင် ရွေးပါ", "Generate or choose audio first"));
+  const lines = splitText($("subtext").value);
+  if (!lines.length) throw new Error(T("Subtitle စာ ထည့်ပါ", "Enter subtitle text"));
+  voiceInfo ||= await analyse(voiceBlob);
+  writeCues(align(lines, voiceInfo), lines);
+}
+// အသံအသစ်ရောက်တိုင်း subtitle ပြန်တွက်
+async function setVoice(blob, text) {
+  voiceBlob = blob;
+  voiceInfo = null;
+  URL.revokeObjectURL(a.src);
+  a.src = URL.createObjectURL(blob);
+  $("subs").value = "";
+  $("subtext").value = text;
+  if (text) await makeSubs().catch((e) => notify(e.message, true));
+}
+$("mksubs").onclick = () => run(T("Subtitle ချိန်ခြင်း", "Timing subtitles"), makeSubs, $("mksubs"));
+
+// အသံဖွင့်ထားပြီး စာကြောင်းအသစ်စတိုင်း တစ်ချက်နှိပ် = အတိကျဆုံး
+let tapIndex = -1, tapCues = [];
+function stopTap() {
+  tapIndex = -1;
+  a.pause();
+  $("tap").textContent = T("👆 နှိပ်ပြီး ကိုယ်တိုင်ချိန်မယ်", "👆 Tap to time by hand");
+  $("tapline").textContent = "";
+}
+$("tap").onclick = () => {
+  if (tapIndex < 0) {
+    tapCues = readCues();
+    if (!tapCues.length || !a.src) return notify(T("Subtitle အရင်ချိန်ပါ", "Make subtitles first"), true);
+    tapIndex = 0;
+    a.currentTime = 0;
+    a.playbackRate = 1;
+    a.play();
+  } else {
+    tapCues[tapIndex++].at = a.currentTime;
+    if (tapIndex >= tapCues.length) {
+      writeCues(tapCues.map((c) => c.at), tapCues.map((c) => c.text));
+      stopTap();
+      return notify(T("အချိန် မှတ်ပြီးပါပြီ", "Timing saved"));
+    }
+  }
+  $("tap").textContent = T("ဒီစာကြောင်း စပြောရင် နှိပ်ပါ", "Tap when this line starts");
+  $("tapline").textContent = (tapIndex + 1) + "/" + tapCues.length + " : " + tapCues[tapIndex].text;
+};
+
 $("vfile").onchange = (e) => {
   if (!e.target.files[0]) return;
+  URL.revokeObjectURL(v.src);
   v.src = URL.createObjectURL(e.target.files[0]);
   v.onloadedmetadata = () => { $("start").value = 0; $("end").value = v.duration.toFixed(1); };
 };
-$("afile").onchange = (e) => { if (e.target.files[0]) a.src = URL.createObjectURL(e.target.files[0]); };
+$("afile").onchange = (e) => { if (e.target.files[0]) setVoice(e.target.files[0], ""); };
 const sliders = () => { $("o1").textContent = $("offset").value; $("o2").textContent = $("rate").value; };
 $("offset").oninput = $("rate").oninput = sliders;
 
-function clip() {
-  const start = +$("start").value, end = Math.min(+$("end").value, v.duration);
-  if (!v.src || !a.src) throw new Error("Video နဲ့ အသံ နှစ်ခုလုံး လိုပါတယ်");
-  if (!(end > start && start >= 0)) throw new Error("စ/ဆုံး အချိန် မမှန်ပါ");
-  return { start, end };
-}
-$("fit").onclick = () => {
+$("fit").onclick = async () => {
   try {
-    const { start, end } = clip();
-    const space = end - start - $("offset").value;
-    if (space <= 0 || !isFinite(a.duration)) throw new Error("အရှည် တွက်မရပါ");
-    const need = a.duration / space;
-    $("rate").value = Math.min(2, Math.max(0.5, need));
+    if (!v.src || !voiceBlob) throw new Error(T("Video နဲ့ အသံ နှစ်ခုလုံး လိုပါတယ်", "Video and audio are both required"));
+    voiceInfo ||= await analyse(voiceBlob);
+    const space = +$("end").value - $("start").value - $("offset").value;
+    if (space <= 0) throw new Error(T("အရှည် တွက်မရပါ", "Cannot calculate length"));
+    const ratio = voiceInfo.duration / space;
+    $("rate").value = Math.min(2, Math.max(0.5, ratio));
+    $("auto").checked = false;
     sliders();
-    notify(need > 2 ? "အသံ ရှည်လွန်းပါတယ်၊ စာကို လျှော့ပါ" : "ညှိပြီးပါပြီ", need > 2);
+    notify(ratio > 2 ? T("အသံ ရှည်လွန်းပါတယ်၊ စာကို လျှော့ပါ", "Audio too long, shorten the text") : T("ညှိပြီးပါပြီ", "Fitted"), ratio > 2);
   } catch (e) { notify(e.message, true); }
 };
 
+// preset: [စာရောင်, highlight, အကွက်, အနားသတ်, အကွက်ရောင်, glow]
+const SUBSTYLES = {
+  classic: ["#ffffff", "#facc15", true, "#000000", "rgba(0,0,0,.65)", ""],
+  yellow: ["#ffe600", "#ffffff", false, "#000000", "", ""],
+  neon: ["#ffffff", "#22d3ee", false, "#86198f", "", "#e879f9"],
+  sticker: ["#111827", "#e11d74", true, "", "#ffffff", ""],
+  cinema: ["#f8fafc", "#fde68a", false, "", "", "#000000"],
+};
+const clamp = (x) => Math.max(0, Math.min(1, x));
+function effect(type, k, s, size, width) {
+  if (type === "none" || k >= 1) return;
+  const miss = 1 - k;
+  if (type === "wipe") { s.wipe = Math.min(s.wipe, k); return; }
+  if (type !== "pop") s.alpha *= k;
+  if (type === "up") s.y += miss * miss * size * 2;
+  if (type === "down") s.y -= miss * miss * size * 2;
+  if (type === "side") s.x -= miss * miss * width * 0.3;
+  if (type === "zoom") s.scale *= 0.5 + 0.5 * k;
+  if (type === "pop") { s.scale *= Math.max(0.01, 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2); s.alpha *= clamp(k * 3); }
+}
+function drawSub(g, cue, t, rate = 1) {
+  const W = g.canvas.width, H = g.canvas.height;
+  const size = Math.round(Math.min(W, H) * $("fsize").value / 100);
+  const [weight, family] = $("ffont").value.split("|");
+  const [, , , stroke, boxColor, glow] = SUBSTYLES[$("fpreset").value];
+  g.save();
+  g.font = `${weight} ${size}px "${family}",sans-serif`;
+  g.textAlign = "left";
+  g.textBaseline = "middle";
+  g.lineJoin = "round";
+  const rows = [""];
+  for (const word of wordsOf(cue.text)) {
+    const last = rows.length - 1;
+    if (rows[last] && g.measureText(rows[last] + word).width > W * 0.86) rows.push(word.trimStart());
+    else rows[last] += word;
+  }
+  const lh = size * 1.8, block = rows.length * lh;
+  const top = { top: H * 0.08, middle: (H - block) / 2, bottom: H * 0.9 - block }[$("fpos").value];
+  const end = Number.isFinite(cue.to) ? cue.to : cue.at + 3;
+  const dur = Math.max(0.01, Math.min($("fdur").value * rate, (end - cue.at) / 2));
+  const s = { alpha: 1, x: 0, y: 0, scale: 1, wipe: 1 };
+  effect($("fin").value, clamp((t - cue.at) / dur), s, size, W);
+  effect($("fout").value, clamp((end - t) / dur), s, size, W);
+  g.globalAlpha = s.alpha;
+  g.translate(W / 2 + s.x, top + block / 2 + s.y);
+  g.scale(s.scale, s.scale);
+  const widths = rows.map((r) => g.measureText(r).width);
+  let lit = clamp((t - cue.at) / (end - cue.at)) * widths.reduce((x, y) => x + y, 0);
+  rows.forEach((row, i) => {
+    const w = widths[i], x = -w / 2, y = -block / 2 + i * lh + lh / 2;
+    g.save();
+    if (s.wipe < 1) { g.beginPath(); g.rect(x - size, y - lh / 2, (w + size * 2) * s.wipe, lh); g.clip(); }
+    if ($("fbox").checked) {
+      g.fillStyle = boxColor || "rgba(0,0,0,.65)";
+      g.fillRect(x - size * 0.4, y - lh / 2, w + size * 0.8, lh);
+    }
+    if (glow) { g.shadowColor = glow; g.shadowBlur = size * 0.5; }
+    if (stroke) { g.lineWidth = size * 0.16; g.strokeStyle = stroke; g.strokeText(row, x, y); }
+    g.fillStyle = $("fcolor").value;
+    g.fillText(row, x, y);
+    if ($("fkar").checked && lit > 0) {
+      g.beginPath(); g.rect(x, y - lh / 2, Math.min(lit, w), lh); g.clip();
+      g.fillStyle = $("fhi").value;
+      g.fillText(row, x, y);
+    }
+    lit -= w;
+    g.restore();
+  });
+  g.restore();
+}
+const STYLE_IDS = ["fpreset", "ffont", "fin", "fout", "fdur", "fkar", "fhi", "fsize", "fcolor", "fpos", "fbox"];
+const loadFont = () => { const [w, f] = $("ffont").value.split("|"); return document.fonts.load(`${w} 40px "${f}"`, "က").catch(() => {}); };
+const saveStyle = () => localStorage.setItem("substyle", JSON.stringify(STYLE_IDS.map((id) => $(id).type === "checkbox" ? $(id).checked : $(id).value)));
+try {
+  JSON.parse(localStorage.getItem("substyle") || "[]").forEach((val, i) => { const el = $(STYLE_IDS[i]); el[el.type === "checkbox" ? "checked" : "value"] = val; });
+} catch {}
+STYLE_IDS.forEach((id) => $(id).addEventListener("input", () => {
+  if (id === "fpreset") {
+    const [color, hi, box] = SUBSTYLES[$(id).value];
+    $("fcolor").value = color; $("fhi").value = hi; $("fbox").checked = box;
+  }
+  if (id === "ffont") loadFont();
+  saveStyle();
+}));
+loadFont();
+// ---------- MP3 ----------
+let lameLoad;
+const loadLame = () => lameLoad ||= new Promise((ok, fail) => {
+  const s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js";
+  s.onload = ok;
+  s.onerror = () => { lameLoad = null; s.remove(); fail(new Error(T("MP3 ပြောင်းစနစ် မရပါ၊ အင်တာနက် စစ်ပါ", "Could not load the MP3 encoder"))); };
+  document.head.append(s);
+});
+async function toMp3(blob) {
+  await loadLame();
+  const ctx = new OfflineAudioContext(1, 1, 44100);
+  const buf = await ctx.decodeAudioData(await blob.arrayBuffer()).catch(() => { throw new Error(T("ဒီဖိုင်ထဲက အသံကို ဖတ်မရပါ", "Cannot read audio from this file")); });
+  const channels = Array.from({ length: buf.numberOfChannels }, (_, i) => buf.getChannelData(i));
+  const pcm = new Int16Array(buf.length);
+  for (let i = 0; i < buf.length; i++) {
+    let s = 0;
+    for (const c of channels) s += c[i];
+    pcm[i] = Math.max(-1, Math.min(1, s / channels.length)) * 32767;
+  }
+  const enc = new lamejs.Mp3Encoder(1, 44100, 128), parts = [];
+  for (let i = 0, n = 0; i < pcm.length; i += 1152) {
+    parts.push(enc.encodeBuffer(pcm.subarray(i, i + 1152)));
+    if (++n % 200 === 0) await new Promise((r) => setTimeout(r));
+  }
+  parts.push(enc.flush());
+  return new Blob(parts, { type: "audio/mpeg" });
+}
+$("cfile").onchange = () => { $("cdl").hidden = true; };
+$("convert").onclick = () => run(T("ဖိုင်ပြောင်းခြင်း", "Converting"), async () => {
+  const file = $("cfile").files[0];
+  if (!file) throw new Error(T("ဖိုင် အရင်ရွေးပါ", "Choose a file first"));
+  if (/\.(txt|srt|vtt)$/i.test(file.name)) {
+    const text = (await file.text()).replace(/\r/g, "").replace(/^(WEBVTT.*|\d+|.*-->.*)$/gm, "").replace(/<[^>]+>/g, "").replace(/\n{2,}/g, "\n").trim();
+    $("vtext").value = text.slice(0, 3000);
+    $("vtext").dispatchEvent(new Event("input", { bubbles: true }));
+    if (text.length > 3000) throw new Error(T("စာလုံး ၃၀၀၀ ပဲ ထည့်ထားပါတယ်၊ ကျန်တာ မပါပါ", "Only the first 3000 characters were added"));
+    return;
+  }
+  if (file.size > 200e6) throw new Error(T("ဖိုင် 200MB ထက် မကြီးရပါ", "File must be under 200 MB"));
+  const mp3 = await toMp3(file);
+  const name = file.name.replace(/\.[^.]+$/, "") + ".mp3";
+  $("cdl").onclick = () => run("MP3", () => saveFile(mp3, name), $("cdl"));
+  $("cdl").hidden = false;
+}, $("convert"));
+
+// ---------- နှင်းပွင့် ----------
+function drawFlakes(g, W, H, t, color, count) {
+  g.save();
+  g.strokeStyle = color;
+  g.shadowColor = "rgba(40,70,130,.55)";
+  g.shadowBlur = 3;
+  g.lineCap = "round";
+  for (let i = 1; i <= count; i++) {
+    const r = (2 + (i % 5) * 0.8) * Math.max(1, Math.min(W, H) / 500);
+    const x = ((i * 0.618) % 1) * W + Math.sin(t * 0.8 + i) * r * 3;
+    const y = ((i * 0.377 + t * (0.03 + (i % 7) * 0.007)) % 1) * (H + r * 4) - r * 2;
+    g.save();
+    g.translate(x, y);
+    g.rotate(t * (i % 2 ? 0.5 : -0.5) + i);
+    g.lineWidth = r / 4.5;
+    g.beginPath();
+    for (let arm = 0; arm < 6; arm++) {
+      g.moveTo(0, 0); g.lineTo(0, r);
+      g.moveTo(-r * 0.3, r * 0.9); g.lineTo(0, r * 0.6); g.lineTo(r * 0.3, r * 0.9);
+      g.rotate(Math.PI / 3);
+    }
+    g.stroke();
+    g.restore();
+  }
+  g.restore();
+}
+let snowing = localStorage.getItem("snow") !== "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const showSnow = () => { $("snow").setAttribute("aria-pressed", snowing); $("flakes").hidden = !snowing; };
+$("snow").onclick = () => { snowing = !snowing; localStorage.setItem("snow", snowing ? "1" : "0"); showSnow(); };
+showSnow();
+(function fall(now = 0) {
+  if (snowing) {
+    const c = $("flakes");
+    if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight; }
+    const g = c.getContext("2d");
+    g.clearRect(0, 0, c.width, c.height);
+    drawFlakes(g, c.width, c.height, now / 1000, "#fff", 34);
+  }
+  requestAnimationFrame(fall);
+})();
+
+// ---------- Logo + စာ + Preview ----------
+let logo = null;
+const tinted = document.createElement("canvas");
+const num = (id) => +$(id).value;
+function paintLogo() {
+  if (!logo || !logo.width) return;
+  tinted.width = logo.width; tinted.height = logo.height;
+  const g = tinted.getContext("2d");
+  g.drawImage(logo, 0, 0);
+  g.globalCompositeOperation = "source-atop";
+  g.globalAlpha = num("ltint") / 100;
+  g.fillStyle = $("lcolor").value;
+  g.fillRect(0, 0, tinted.width, tinted.height);
+  g.globalAlpha = Math.abs(num("lbri")) / 100;
+  g.fillStyle = num("lbri") > 0 ? "#fff" : "#000";
+  g.fillRect(0, 0, tinted.width, tinted.height);
+}
+function loadLogo(src) {
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 600 / Math.max(img.width, img.height));
+    logo = document.createElement("canvas");
+    logo.width = Math.round(img.width * k); logo.height = Math.round(img.height * k);
+    logo.getContext("2d").drawImage(img, 0, 0, logo.width, logo.height);
+    paintLogo();
+    try { localStorage.setItem("logo", logo.toDataURL()); } catch {}
+  };
+  img.src = src;
+}
+function drawOver(g) {
+  const W = g.canvas.width, H = g.canvas.height;
+  g.save();
+  if (logo) {
+    const w = W * num("lsize") / 100, h = w * logo.height / logo.width;
+    g.globalAlpha = num("lop") / 100;
+    g.drawImage(tinted, W * num("lx") / 100 - w / 2, H * num("ly") / 100 - h / 2, w, h);
+  }
+  const text = $("wtext").value.trim();
+  if (text) {
+    const [weight, family] = $("wfont").value.split("|");
+    g.font = `${weight} ${Math.round(Math.min(W, H) * num("wsize") / 100)}px "${family}",sans-serif`;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.globalAlpha = num("wop") / 100;
+    g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8;
+    g.fillStyle = $("wcolor").value;
+    g.fillText(text, W * num("wx") / 100, H * num("wy") / 100, W * 0.96);
+  }
+  g.restore();
+}
+$("wfont").innerHTML = $("ffont").innerHTML;
+const OVER_IDS = ["lpos", "lx", "ly", "lsize", "lop", "lbri", "lcolor", "ltint", "wtext", "wfont", "wpos", "wx", "wy", "wsize", "wop", "wcolor"];
+const saveOver = () => { try { localStorage.setItem("overlay", JSON.stringify(Object.fromEntries(OVER_IDS.map((id) => [id, $(id).value])))); } catch {} };
+try {
+  Object.entries(JSON.parse(localStorage.getItem("overlay") || "{}")).forEach(([id, val]) => { $(id).value = val; });
+  const saved = localStorage.getItem("logo");
+  if (saved) loadLogo(saved);
+} catch {}
+OVER_IDS.forEach((id) => $(id).addEventListener("input", () => {
+  const p = id[0];
+  if (id.endsWith("pos") && $(id).value) [$(p + "x").value, $(p + "y").value] = $(id).value.split(",");
+  if (id === p + "x" || id === p + "y") $(p + "pos").value = "";
+  if (p === "l") paintLogo();
+  if (id === "wfont") { const [w, f] = $(id).value.split("|"); document.fonts.load(`${w} 40px "${f}"`, "က").catch(() => {}); }
+  saveOver();
+}));
+$("lfile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => loadLogo(reader.result);
+  reader.readAsDataURL(file);
+};
+$("lclear").onclick = () => { logo = null; $("lfile").value = ""; localStorage.removeItem("logo"); };
+$("chips").onclick = (e) => {
+  const name = e.target.dataset.v;
+  if (!name) return;
+  document.querySelector("main").dataset.sub = name;
+  [...$("chips").children].forEach((x) => x.classList.toggle("on", x === e.target));
+};
+document.querySelector("main").addEventListener("input", () => { if (a.paused) cv.hidden = true; });
+// Preview ပေါ်မှာ ဖိဆွဲပြီး Logo / စာ ရွှေ့
+let dragging = "";
+const moveTo = (e) => {
+  const r = $("sp").getBoundingClientRect();
+  $(dragging + "x").value = Math.round(clamp((e.clientX - r.left) / r.width) * 100);
+  $(dragging + "y").value = Math.round(clamp((e.clientY - r.top) / r.height) * 100);
+  $(dragging + "pos").value = "";
+};
+$("sp").onpointerdown = (e) => {
+  const tab = document.querySelector("main").dataset.sub;
+  dragging = tab === "logo" ? "l" : tab === "word" ? "w" : "";
+  if (dragging) { $("sp").setPointerCapture(e.pointerId); moveTo(e); }
+};
+$("sp").onpointermove = (e) => { if (dragging) moveTo(e); };
+$("sp").onpointerup = $("sp").onpointercancel = () => { if (dragging) saveOver(); dragging = ""; };
+(function demo(now = 0) {
+  const c = $("sp");
+  if (c.offsetParent) {
+    let [w, h] = v.videoWidth ? [v.videoWidth, v.videoHeight] : $("shape").value.split("x").map(Number);
+    const k = 720 / Math.max(w, h);
+    w = Math.round(w * k); h = Math.round(h * k);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const g = c.getContext("2d");
+    g.fillStyle = $("bg").value;
+    g.fillRect(0, 0, w, h);
+    if (v.videoWidth && v.readyState >= 2) g.drawImage(v, 0, 0, w, h);
+    const t = (now / 1000) % 3;
+    if (document.querySelector("main").dataset.sub === "sub" && t < 2.5) drawSub(g, { at: 0, to: 2.5, text: readCues()[0]?.text || "မင်္ဂလာပါ၊ စာတန်းထိုး နမူနာပါ" }, t);
+    if ($("vsnow").checked) drawFlakes(g, w, h, now / 1000, "#fff", 45);
+    drawOver(g);
+  }
+  requestAnimationFrame(demo);
+})();
+
+const once = (el, name) => new Promise((ok) => el.addEventListener(name, ok, { once: true }));
 async function render(record) {
-  const { start, end } = clip();
+  const hasVideo = !!v.src;
+  if (!voiceBlob) throw new Error(T("အသံ အရင်ထုတ်ပါ (သို့) အသံဖိုင် ရွေးပါ", "Generate or choose audio first"));
   if (!ac) {
     ac = new AudioContext();
     out = ac.createMediaStreamDestination();
-    vGain = ac.createGain();
-    ac.createMediaElementSource(v).connect(vGain);
+    render.vGain = ac.createGain();
+    ac.createMediaElementSource(v).connect(render.vGain);
     const voice = ac.createMediaElementSource(a);
-    [vGain, voice].forEach((n) => { n.connect(ac.destination); n.connect(out); });
+    [render.vGain, voice].forEach((n) => { n.connect(ac.destination); n.connect(out); });
   }
   await ac.resume();
-  vGain.gain.value = +$("vol").value;
-  v.pause(); a.pause();
-  await new Promise((r) => { v.onseeked = r; v.currentTime = start; });
-  a.currentTime = 0;
-  a.playbackRate = +$("rate").value;
-  cv.width = v.videoWidth; cv.height = v.videoHeight;
+  stopTap();
+  voiceInfo ||= await analyse(voiceBlob);
+  const cues = readCues();
+  await loadFont();
+  const offset = +$("offset").value, rate = +$("rate").value, auto = !hasVideo || $("auto").checked;
+  const start = hasVideo ? +$("start").value : 0, end = hasVideo ? Math.min(+$("end").value, v.duration) : 0;
+  if (hasVideo && !(end > start && start >= 0)) throw new Error(T("စ/ဆုံး အချိန် မမှန်ပါ", "Invalid start/end time"));
+  const length = auto ? offset + voiceInfo.duration / rate + 0.4 : end - start;
+
+  if (hasVideo) {
+    render.vGain.gain.value = +$("vol").value;
+    v.pause();
+    if (Math.abs(v.currentTime - start) > 0.01) { const seeked = once(v, "seeked"); v.currentTime = start; await seeked; }
+    cv.width = v.videoWidth; cv.height = v.videoHeight;
+  } else [cv.width, cv.height] = $("shape").value.split("x").map(Number);
   const g = cv.getContext("2d");
-  g.drawImage(v, 0, 0);
-  let rec, parts = [];
-  if (record) {
-    const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...out.stream.getAudioTracks()]);
-    const type = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
-    rec = new MediaRecorder(stream, { mimeType: type });
-    rec.ondataavailable = (e) => parts.push(e.data);
-    rec.start();
-    cv.hidden = false;
+  const frame = () => {
+    if (hasVideo) g.drawImage(v, 0, 0, cv.width, cv.height);
+    else { g.fillStyle = $("bg").value; g.fillRect(0, 0, cv.width, cv.height); }
+    const t = a.currentTime;
+    const cue = started && !a.ended && cues.find((c) => t >= c.at && t < c.to);
+    if ($("vsnow").checked) drawFlakes(g, cv.width, cv.height, performance.now() / 1000, "#fff", 45);
+    if (cue) drawSub(g, cue, t, rate);
+    drawOver(g);
+  };
+  let started = false, rec, parts = [];
+  a.pause(); a.currentTime = 0; a.playbackRate = rate;
+  frame();
+  cv.hidden = false; v.hidden = true;
+  try {
+    if (record) {
+      const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...out.stream.getAudioTracks()]);
+      const type = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+      rec = new MediaRecorder(stream, { mimeType: type });
+      rec.ondataavailable = (e) => parts.push(e.data);
+    }
+    if (hasVideo) await v.play();
+    rec?.start();
+    const zero = performance.now();
+    await new Promise((done, fail) => {
+      const tick = () => {
+        const t = (performance.now() - zero) / 1000;
+        if (!started && t >= offset) { started = true; a.play().catch(fail); }
+        // video တိုရင် အစကနေ ပြန်ဖွင့်
+        if (hasVideo && !v.seeking && (v.currentTime >= end || v.ended)) {
+          if (!auto) return done();
+          v.currentTime = start;
+          v.play().catch(fail);
+        }
+        frame();
+        if (t >= length && (!auto || a.ended)) return done();
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+  } finally {
+    v.pause(); a.pause();
+    v.hidden = false;
+    if (!record) cv.hidden = true;
   }
-  await v.play();
-  let started = false;
-  await new Promise((done) => {
-    const tick = () => {
-      g.drawImage(v, 0, 0);
-      if (!started && v.currentTime - start >= +$("offset").value) { started = true; a.play(); }
-      if (v.currentTime >= end || v.ended) return done();
-      requestAnimationFrame(tick);
-    };
-    tick();
-  });
-  v.pause(); a.pause();
   if (!rec) return;
   await new Promise((r) => { rec.onstop = r; rec.stop(); });
-  const link = $("dl");
-  URL.revokeObjectURL(link.href);
-  const video = new Blob(parts, { type: rec.mimeType });
-  link.href = URL.createObjectURL(video);
-  await saveHistory(video, "video");
-  link.download = "recap." + (rec.mimeType.includes("mp4") ? "mp4" : "webm");
-  link.hidden = false;
+  const video = new Blob(parts, { type: rec.mimeType.split(";")[0] });
+  const name = "recap." + (rec.mimeType.includes("mp4") ? "mp4" : "webm");
+  $("dl").onclick = () => run(T("Video သိမ်းခြင်း", "Saving video"), () => saveFile(video, name), $("dl"));
+  $("dl").hidden = false;
   cv.hidden = true;
+  await saveHistory(video, "video");
 }
-$("preview").onclick = () => run("Preview", () => render(false));
-$("export").onclick = () => run("Video ထုတ်ခြင်း", () => render(true));
+
+const srtTime = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).replace(".", ",");
+$("srt").onclick = () => run("SRT", async () => {
+  const offset = +$("offset").value, rate = +$("rate").value;
+  const cues = readCues();
+  if (!cues.length || !voiceInfo) throw new Error(T("Subtitle အရင်ချိန်ပါ", "Make subtitles first"));
+  const body = cues.map((c, i) => `${i + 1}\n${srtTime(offset + c.at / rate)} --> ${srtTime(offset + c.to / rate)}\n${c.text}\n`).join("\n");
+  await saveFile(new Blob([body], { type: "text/plain;charset=utf-8" }), "subtitles.srt");
+}, $("srt"));
+
+$("preview").onclick = () => run("Preview", () => render(false), $("preview"));
+$("export").onclick = () => run(T("Video ထုတ်ခြင်း", "Exporting video"), () => render(true), $("export"));
+applyLang();
+start();
+</script>
+<script>
+(() => {
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
+const txt = (tag, my, en, attr = "") => `<${tag} ${attr} data-en="${en}">${my}</${tag}>`;
+const card = (page, sub, body) => { const x = el(`<section class="glass" data-page="${page}" ${sub ? `data-s="${sub}"` : ""}>${body}</section>`); document.querySelector("main").append(x); x.hidden = true; return x; };
+
+// workflow: file input belongs to step 1
+const files = $("cfile").closest("section");
+files.dataset.page = "get"; files.classList.add("glass");
+$("url").closest("section").after(files);
+
+// templates
+const tpl = card("video", "files", txt("h2", "Template", "Template") + '<div class="row">' + txt("button", "ဒီဇိုင်း သိမ်းမယ်", "Save design", 'class="btn" id="tsave"') + txt("button", "ပြန်သုံးမယ်", "Apply saved", 'class="btn" id="tload"') + "</div>");
+const KEYS = [...OVER_IDS, ..."fpreset ffont fin fout fdur fkar fhi fsize fcolor fpos fbox shape bg".split(" ")];
+$("tsave").onclick = () => { localStorage.setItem("tpl", JSON.stringify(Object.fromEntries(KEYS.filter($).map((k) => [k, $(k).type === "checkbox" ? $(k).checked : $(k).value])))); notify(T("Template သိမ်းပြီးပါပြီ", "Template saved")); };
+$("tload").onclick = () => {
+  const d = JSON.parse(localStorage.getItem("tpl") || "null");
+  if (!d) return notify(T("သိမ်းထားတာ မရှိသေးပါ", "Nothing saved yet"), true);
+  for (const [k, v] of Object.entries(d)) if ($(k)) {
+    $(k)[$(k).type === "checkbox" ? "checked" : "value"] = v;
+    ["input", "change"].forEach((n) => $(k).dispatchEvent(new Event(n, { bubbles: true })));
+  }
+};
+
+// background music with ducking
+card("video", "out", txt("h2", "နောက်ခံ Music", "Background music") + '<input id="mfile" type="file" accept="audio/*" aria-label="Music">' + txt("label", "အကျယ် (စကားပြောချိန် အလိုလိုတိုးမယ်)", "Volume (lowers while speaking)") + '<input id="mvol" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Music volume">');
+const music = new Audio(); music.loop = true;
+let gain;
+$("mfile").onchange = () => { URL.revokeObjectURL(music.src); const f = $("mfile").files[0]; if (f) music.src = URL.createObjectURL(f); else music.removeAttribute("src"); };
+async function withMusic(record) {
+  const job = render(record); // render sets up the audio context before its first await
+  let timer;
+  if (music.getAttribute("src") && ac) {
+    if (!gain) { gain = ac.createGain(); ac.createMediaElementSource(music).connect(gain); gain.connect(ac.destination); gain.connect(out); }
+    const level = () => gain.gain.setTargetAtTime(+$("mvol").value * (a.paused || a.ended ? 1 : 0.3), ac.currentTime, 0.15);
+    level(); timer = setInterval(level, 100); music.currentTime = 0; music.play().catch(() => {});
+  }
+  try { await job; } finally { clearInterval(timer); music.pause(); }
+}
+$("preview").onclick = () => run("Preview", () => withMusic(false), $("preview"));
+$("export").onclick = () => run(T("Video ထုတ်ခြင်း", "Exporting video"), () => withMusic(true), $("export"));
+
+// thumbnail
+card("video", "out", txt("h2", "Thumbnail", "Thumbnail") + '<input id="thtext" maxlength="60" placeholder="ခေါင်းစဉ်" data-ph="Title" aria-label="Title">' + txt("button", "ပုံ ထုတ်မယ်", "Save image", 'class="btn" id="thumb"'));
+$("thumb").onclick = () => run("Thumbnail", async () => {
+  const v = $("v"), c = document.createElement("canvas");
+  [c.width, c.height] = v.videoWidth ? [v.videoWidth, v.videoHeight] : $("shape").value.split("x").map(Number);
+  const g = c.getContext("2d");
+  if (v.videoWidth) g.drawImage(v, 0, 0, c.width, c.height);
+  else { g.fillStyle = $("bg").value; g.fillRect(0, 0, c.width, c.height); }
+  drawOver(g);
+  const title = $("thtext").value.trim();
+  if (title) {
+    const size = Math.round(c.width / 11);
+    Object.assign(g, { font: `900 ${size}px "Noto Sans Myanmar"`, textAlign: "center", textBaseline: "middle", lineWidth: size / 5, lineJoin: "round", strokeStyle: "#000", fillStyle: "#fff" });
+    g.strokeText(title, c.width / 2, c.height / 2, c.width * 0.92);
+    g.fillText(title, c.width / 2, c.height / 2, c.width * 0.92);
+  }
+  await saveFile(await new Promise((r) => c.toBlob(r, "image/png")), "thumbnail.png");
+}, $("thumb"));
+
+// long text + two voices
+$("voice").after(el(txt("label", "ဒုတိယအသံ (B: နဲ့ စတဲ့ စာကြောင်းအတွက်)", "Second voice (lines starting B:)", 'for="voice2"')));
+const v2 = el('<select id="voice2"></select>'); $("voice").nextElementSibling.after(v2);
+const fill = () => { const keep = v2.value; v2.innerHTML = $("voice").innerHTML; if (keep) v2.value = keep; };
+v2.onpointerdown = v2.onfocus = fill; setTimeout(fill, 500);
+function split(text) {
+  const parts = [];
+  let voice = 0;
+  for (let line of text.split("\n")) {
+    const m = line.match(/^\s*([AB])\s*[:：]\s*/i);
+    if (m) { voice = m[1].toUpperCase() === "B" ? 1 : 0; line = line.slice(m[0].length); }
+    for (const piece of line.match(/[^။.!?]+[။.!?]*\s*|[။.!?]+/g) || []) {
+      for (let i = 0; i < piece.length; i += 2800) {
+        const bit = piece.slice(i, i + 2800), last = parts[parts.length - 1];
+        if (last && last.voice === voice && last.text.length + bit.length < 2900) last.text += bit;
+        else parts.push({ voice, text: bit });
+      }
+    }
+    if (parts.length) parts[parts.length - 1].text += "\n";
+  }
+  return parts.filter((x) => x.text.trim());
+}
+async function join(blobs) {
+  const ctx = new OfflineAudioContext(1, 1, 24000), bufs = [];
+  for (const b of blobs) bufs.push(await ctx.decodeAudioData(await b.arrayBuffer()));
+  const rate = ctx.sampleRate, total = bufs.reduce((n, b) => n + b.length, 0), d = new DataView(new ArrayBuffer(44 + total * 2));
+  const word = (o, t) => [...t].forEach((ch, i) => d.setUint8(o + i, ch.charCodeAt(0)));
+  word(0, "RIFF"); d.setUint32(4, 36 + total * 2, true); word(8, "WAVEfmt ");
+  [[16, 16, 4], [20, 1, 2], [22, 1, 2], [24, rate, 4], [28, rate * 2, 4], [32, 2, 2], [34, 16, 2]].forEach(([o, n, size]) => d[size === 4 ? "setUint32" : "setUint16"](o, n, true));
+  word(36, "data"); d.setUint32(40, total * 2, true);
+  let o = 44;
+  for (const b of bufs) for (const x of b.getChannelData(0)) { d.setInt16(o, Math.max(-1, Math.min(1, x)) * 32767, true); o += 2; }
+  return new Blob([d.buffer], { type: "audio/wav" });
+}
+actions.voice = async () => {
+  const parts = split(need()), first = $("voice").value, blobs = [];
+  try {
+    for (const [i, part] of parts.entries()) {
+      toast(T("အသံထုတ်နေပါတယ် ", "Generating ") + (i + 1) + "/" + parts.length, ((i + 0.5) / parts.length) * 90);
+      $("voice").value = part.voice && v2.value ? v2.value : first;
+      blobs.push(await speech(part.text.trim()));
+    }
+  } finally { $("voice").value = first; }
+  if (!blobs.length) return;
+  const audio = blobs.length > 1 ? await join(blobs) : blobs[0];
+  const spoken = parts.map((x) => x.text).join("").trim();
+  playBlob(audio);
+  await setVoice(audio, spoken);
+  $("mp3").onclick = () => run(T("အသံ သိမ်းခြင်း", "Saving audio"), async () => saveFile(await toMp3(audio), "voice.mp3"), $("mp3"));
+  $("mp3").hidden = false;
+  await saveHistory(audio, "audio");
+};
+const baseCount = count;
+count = () => { baseCount(); $("vcount").textContent = $("text").value.length + " / 20000"; };
+count();
+
+// AI title / caption / hashtag
+const meta = el("<div>" + txt("button", "AI ခေါင်းစဉ် / Hashtag ထုတ်မယ်", "AI title / hashtags", 'class="btn main" id="mkmeta"') + '<textarea id="meta" aria-label="Title and hashtags" readonly hidden></textarea>' + txt("button", "ရလဒ် ကူးမယ်", "Copy result", 'class="btn" id="cpmeta" hidden') + "</div>");
+$("lang").closest("section").append(meta);
+$("mkmeta").onclick = () => run(T("ခေါင်းစဉ် ထုတ်ခြင်း", "Writing titles"), async () => {
+  const data = await api({ action: "meta", text: need(), lang: $("lang").value, model: $("tmodel").value });
+  $("meta").value = data.content;
+  $("meta").hidden = $("cpmeta").hidden = false;
+  loadUsage();
+}, $("mkmeta"));
+$("cpmeta").onclick = () => navigator.clipboard.writeText($("meta").value).then(() => notify(T("ကူးပြီးပါပြီ", "Copied")), () => notify(T("ကူးမရပါ", "Copy failed"), true));
+
+// history search
+const find = el('<input type="search" placeholder="ရှာရန်" data-ph="Search" aria-label="Search history">');
+$("list").before(find);
+const filter = () => [...$("list").querySelectorAll(".item")].forEach((x) => x.hidden = !x.textContent.toLowerCase().includes(find.value.trim().toLowerCase()));
+find.oninput = filter;
+new MutationObserver(filter).observe($("list"), { childList: true, subtree: true });
+
+// next-step buttons
+const next = (host, my, en, go) => { const b = el(txt("button", my, en, 'class="btn next"')); b.onclick = go; host.append(b); };
+const lastOf = (page, sub) => [...document.querySelectorAll(`main>section[data-page="${page}"]${sub ? `[data-s="${sub}"]` : ""}`)].pop();
+next(lastOf("get"), "ရှေ့ဆက် → စာသား", "Next: Text", () => tab("text"));
+next($("lang").closest("section"), "ရှေ့ဆက် → အသံ", "Next: Voice", () => tab("voice"));
+next(lastOf("voice"), "ရှေ့ဆက် → Video", "Next: Video", () => tab("video"));
+[["files", "sub", "စာတန်း", "Subs"], ["sub", "logo", "Logo", "Logo"], ["logo", "word", "စာ", "Text"], ["word", "out", "ထုတ်ယူ", "Export"]].forEach(([from, to, my, en]) =>
+  next(lastOf("video", from), "ရှေ့ဆက် → " + my, "Next: " + en, () => { $("chips").querySelector(`[data-v="${to}"]`).click(); scrollTo(0, 0); }));
+
+applyLang();
+const now = document.querySelector("nav button.on");
+tab(now ? now.dataset.tab : "get");
+})();
 </script>
 </body>
 </html>
