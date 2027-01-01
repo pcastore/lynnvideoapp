@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;connect-src https:;manifest-src 'self';worker-src 'self';img-src 'self';media-src blob:;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;connect-src https:;manifest-src 'self';worker-src 'self';img-src 'self' data: https://t.me;media-src blob:;base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Video Voice Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -95,6 +95,11 @@ input[type=range]{border:0}
 #me svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
 #link[hidden]{display:none}#link .btn,#link input{margin-top:10px}
 #ask{display:block;margin-top:10px}
+.gen{display:flex;align-items:center;gap:8px;margin-top:8px}.gen progress{flex:1;height:12px;accent-color:#2563eb}
+#keylist .note{margin-top:8px}
+#me{overflow:hidden;padding:0}#me img{width:100%;height:100%;object-fit:cover}
+#avatar{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto;border:2px solid #2563eb}#avatar[hidden]{display:none}
+#who{text-align:center}
 </style>
 </head>
 <body>
@@ -121,7 +126,7 @@ input[type=range]{border:0}
   <section class="glass" data-page="voice"><h2>အသံထုတ်</h2>
     <select id="voice" aria-label="အသံ"><option value="my-MM-NilarNeural">Nilar (မ)</option><option value="my-MM-ThihaNeural">Thiha (ကျား)</option></select>
     <button class="btn main" data-do="voice">အသံထုတ်မယ်</button>
-    <audio id="player" controls hidden></audio><a class="btn" id="mp3" hidden download="voice.mp3">MP3 သိမ်းမယ်</a>
+    <audio id="player" controls hidden></audio><a class="btn" id="mp3" hidden download="voice.wav">အသံ သိမ်းမယ်</a>
   </section>
   <section class="glass" data-page="video">    <h2>ဖိုင်ရွေး</h2><label for="vfile">Video ဖိုင်</label><input id="vfile" type="file" accept="video/*">
     <label for="afile">အသံဖိုင် (မရွေးရင် ထုတ်ထားတဲ့အသံ သုံးမယ်)</label><input id="afile" type="file" accept="audio/*">
@@ -137,12 +142,16 @@ input[type=range]{border:0}
     <a class="btn main" id="dl" hidden>Video သိမ်းမယ်</a>
   </section>
 <section class="glass" data-page="profile"><h2>Profile</h2>
-    <p id="who"></p>
+    <img id="avatar" alt="" hidden><p id="who"></p>
+    <label for="pname">နာမည်</label><input id="pname" maxlength="30" placeholder="နာမည်">
+    <label for="photo">ပုံ</label><input id="photo" type="file" accept="image/*">
+    <button class="btn main" id="saveme">Profile သိမ်းမယ်</button>
     <label for="pin">Worker link (ဝှက်ထားသည်)</label>
     <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN ၆ လုံး">
     <button class="btn" id="show">ကြည့်မယ်</button>
     <div id="link" hidden><input id="api" type="url" aria-label="Worker link" placeholder="Worker link"><button class="btn main" id="savelink">သိမ်းမယ်</button></div>
     <button class="btn" id="test">ချိတ်ဆက်မှု စစ်မယ်</button>
+    <button class="btn" id="keys">Key စစ်မယ်</button><div id="keylist"></div>
     <button class="btn" id="install" hidden>App Install လုပ်မယ်</button>
     <button class="btn main" id="logout">Logout</button>
   </section>
@@ -177,7 +186,23 @@ function toast(text, value) {
   if (value >= 100) timer = setTimeout(() => $("toast").hidden = true, 3000);
 }
 
+let beeper;
+addEventListener("pointerdown", () => { beeper ||= new AudioContext(); beeper.resume(); });
+function beep(bad) {
+  if (beeper?.state !== "running") return;
+  (bad ? [330, 220] : [880, 1320]).forEach((f, i) => {
+    const o = beeper.createOscillator(), g = beeper.createGain(), t = beeper.currentTime + i * 0.14;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    o.connect(g).connect(beeper.destination);
+    o.start(t);
+    o.stop(t + 0.14);
+  });
+}
+
 function notify(text, bad) {
+  beep(bad);
   const d = document.createElement("div");
   d.className = bad ? "note bad" : "note";
   d.textContent = new Date().toLocaleTimeString() + " — " + text;
@@ -223,7 +248,10 @@ const actions = {
     const res = await call({ action: "voice", text: need(), voice: $("voice").value });
     const p = $("player");
     URL.revokeObjectURL(p.src);
-    const audio = await res.blob();
+    const out = await res.json();
+    const data = out.steps?.flatMap((x) => x.content || []).filter((c) => c.type === "audio").pop()?.data;
+    if (!data) throw new Error("အသံ မရပါ");
+    const audio = new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type: "audio/wav" });
     p.src = URL.createObjectURL(audio);
     $("a").src = p.src;
     p.hidden = false;
@@ -254,6 +282,7 @@ function tab(name) {
   $("link").hidden = true;
   $("pin").value = $("api").value = "";
   $("who").textContent = localStorage.getItem("email") || "";
+  paintMe();
 }
 document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => tab(b.dataset.tab));
 tab("get");
@@ -270,16 +299,24 @@ addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEven
 $("install").onclick = async () => { await installEvent.prompt(); $("install").hidden = true; };
 
 async function run(label, task) {
+  const source = window.event?.currentTarget;
+  const box = document.createElement("div");
+  box.className = "gen";
+  box.innerHTML = "<progress max=\"100\"></progress><b></b>";
+  if (source instanceof HTMLButtonElement) (source.closest(".row") || source).after(box);
+  const show = (n) => { box.firstChild.value = n; box.lastChild.textContent = Math.round(n) + "%"; };
+  show(10);
   if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
-  const buttons = document.querySelectorAll("[data-do], #test, #login, #show, #savelink, #export, #preview, #hist");
+  const buttons = document.querySelectorAll("[data-do], #test, #keys, #saveme, #login, #show, #savelink, #export, #preview, #hist");
   const wait = /စာထုတ်|ဘာသာပြန်|Recap/.test(label);
   $("skel").hidden = !wait; $("text").hidden = wait;
   buttons.forEach((x) => x.disabled = true);
   let value = 10;
   toast(label, value);
-  const tick = setInterval(() => { value += (92 - value) / 8; toast(label, value); }, 600);
+  const tick = setInterval(() => { value += (92 - value) / 8; toast(label, value); show(value); }, 600);
   try { await task(); clearInterval(tick); notify(label + " ပြီးပါပြီ"); alertAway(label + " ပြီးပါပြီ"); }
   catch (e) { clearInterval(tick); notify(label + " မရပါ: " + e.message, true); alertAway(label + " မရပါ"); }
+  show(100); setTimeout(() => box.remove(), 1200);
   $("skel").hidden = true; $("text").hidden = false;
   buttons.forEach((x) => x.disabled = false);
 }
@@ -314,7 +351,42 @@ function token() {
   if (!email) throw new Error("Login ဝင်ပါ");
   return email;
 }
+function meKey() { return "profile:" + localStorage.getItem("email"); }
+function profile() { return JSON.parse(localStorage.getItem(meKey()) || "{}"); }
+function paintMe() {
+  const p = profile();
+  $("pname").value = p.name || "";
+  $("avatar").hidden = !p.photo;
+  if (p.photo) $("avatar").src = p.photo;
+  paintMe.icon ||= $("me").innerHTML;
+  $("me").innerHTML = paintMe.icon;
+  if (!p.photo) return;
+  const img = new Image();
+  img.alt = "";
+  img.src = p.photo;
+  $("me").replaceChildren(img);
+}
+function saveProfile(change) {
+  localStorage.setItem(meKey(), JSON.stringify({ ...profile(), ...change }));
+  paintMe();
+}
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file), reader = new FileReader();
+    reader.onload = () => { img.src = reader.result; };
+    reader.onerror = img.onerror = () => no(new Error("ပုံ ဖွင့်မရပါ"));
+    img.onload = () => {
+      const c = document.createElement("canvas"), side = Math.min(img.width, img.height);
+      c.width = c.height = 192;
+      c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 192, 192);
+      ok(c.toDataURL("image/jpeg", 0.85));
+    };
+    URL.revokeObjectURL(url);
+    reader.readAsDataURL(file);
+  });
+}
 function showAuth() {
+  paintMe();
   const out = !localStorage.getItem("email");
   $("auth").hidden = !out;
   document.querySelectorAll("header, main, nav").forEach((x) => x.inert = out);
@@ -337,6 +409,39 @@ $("logout").onclick = () => {
 showAuth();
 $("ask").href = apiLink().replace(/\/+$/, "") + "/bot";
 
+$("keys").onclick = () => run("Key စစ်ခြင်း", async () => {
+  $("keylist").replaceChildren();
+  const list = await (await call({ action: "keys" })).json();
+  $("keylist").replaceChildren(...list.map((k) => {
+    const p = document.createElement("p");
+    p.className = k.ok ? "note" : "note bad";
+    p.textContent = k.name + " : " + (k.ok ? "Active" : "Error") + (k.note ? " (" + k.note + ")" : "");
+    return p;
+  }));
+});
+$("saveme").onclick = () => run("Profile သိမ်းခြင်း", async () => {
+  const file = $("photo").files[0];
+  const change = { name: $("pname").value.trim() };
+  if (file) change.photo = await shrink(file);
+  saveProfile(change);
+  $("photo").value = "";
+});
+
+// Telegram Mini App auto login
+const initData = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
+if (initData) run("Telegram Login", async () => {
+  const res = await fetch(apiLink(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "tglogin", initData }) });
+  if (!res.ok) {
+    localStorage.removeItem("email");
+    showAuth();
+    throw new Error((await res.text()).slice(0, 200));
+  }
+  const user = await res.json();
+  localStorage.setItem("email", user.email);
+  const p = profile();
+  saveProfile({ name: p.name || user.name, photo: p.photo || user.photo });
+  showAuth();
+});
 $("show").onclick = () => run("PIN", async () => {
   await call({ action: "pin", pin: $("pin").value });
   $("pin").value = "";
@@ -364,7 +469,7 @@ async function store(mode, fn) {
   return new Promise((ok, no) => { t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); });
 }
 const mine = () => store("readonly", (h) => h.index("user").getAll(localStorage.getItem("email")));
-const KINDS = { text: ["စာသား", "txt"], audio: ["အသံ", "mp3"], video: ["Video", "mp4"] };
+const KINDS = { text: ["စာသား", "txt"], audio: ["အသံ", "wav"], video: ["Video", "mp4"] };
 async function saveHistory(data, kind = "text") {
   try {
     const blob = kind === "text" ? new Blob([data], { type: "text/plain;charset=utf-8" }) : data;
