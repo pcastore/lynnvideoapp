@@ -94,6 +94,7 @@ input[type=range]{border:0}
 .tools{display:flex;gap:8px}#me{width:40px;height:40px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center}
 #me svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
 #link[hidden]{display:none}#link .btn,#link input{margin-top:10px}
+#ask{display:block;margin-top:10px}
 </style>
 </head>
 <body>
@@ -150,6 +151,7 @@ input[type=range]{border:0}
   <div class="card"><img src="icon-192.png" alt=""><h2>Login</h2>
     <label for="email">Email</label><input id="email" type="email" placeholder="Email" autocomplete="email">
     <button class="btn main" id="login">Login ဝင်မယ်</button>
+    <a class="btn" id="ask" target="_blank" rel="noopener">Telegram ကနေ ဝင်ခွင့်တောင်းမယ်</a>
   </div>
 </div>
 <audio id="a"></audio>
@@ -333,6 +335,7 @@ $("logout").onclick = () => {
   location.reload();
 };
 showAuth();
+$("ask").href = apiLink().replace(/\/+$/, "") + "/bot";
 
 $("show").onclick = () => run("PIN", async () => {
   await call({ action: "pin", pin: $("pin").value });
