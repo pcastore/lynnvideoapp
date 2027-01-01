@@ -51,10 +51,10 @@ progress{width:100%;height:8px;accent-color:var(--a)}.gen progress{flex:1}
 #skel{display:grid;gap:10px}#skel i{height:18px;border-radius:8px;background:var(--edge)}
 audio,video,canvas{display:block;width:100%;border-radius:12px;margin-top:8px}
 .item{border:1px solid var(--edge);border-radius:12px;padding:10px;margin-top:8px;overflow-wrap:anywhere}
-.note{border-radius:12px;padding:8px 12px;margin-top:8px;background:#047857;color:#fff;overflow-wrap:anywhere}.note.bad{background:#b91c1c}
+.note{border-radius:12px;padding:8px 12px;margin-top:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat #047857;color:#fff;overflow-wrap:anywhere}.note.bad{background:#b91c1c}
 #notes:empty::after{content:"—";display:block;text-align:center}
 .nrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge)}
-.nrow::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#047857;color:#fff;font-size:11px}
+.nrow::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat #047857;color:#fff;font-size:11px}
 .nrow.bad::before{content:"!";background:#b91c1c}.nrow span{flex:1;min-width:0;overflow-wrap:anywhere}.nrow small{color:var(--mute)}
 summary{cursor:pointer;font-weight:700;margin-top:10px}#cfields{display:grid;gap:4px}
 #auth{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:var(--bg);overflow:auto}
@@ -110,6 +110,19 @@ nav button{position:relative}
 nav button:nth-child(-n+4)::after{position:absolute;top:2px;right:8px;font-size:9px;opacity:.7}
 nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{content:"2"}nav button:nth-child(3)::after{content:"3"}nav button:nth-child(4)::after{content:"4"}
 .next{border:1px dashed var(--a)}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;background:var(--field);border:1px solid var(--edge);border-radius:12px;text-align:left}
+.pick[hidden],#sheet[hidden]{display:none}
+#sheet{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:#0007}
+#sheet>div{display:flex;flex-direction:column;width:100%;max-width:520px;max-height:65vh;background:var(--card);border-radius:18px 18px 0 0;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+.shead{display:flex;justify-content:space-between;align-items:center}.sx,.sico{flex:0 0 44px;min-height:44px}
+.slist{overflow:auto;overscroll-behavior:contain}
+.srow{display:flex;align-items:center;border-radius:10px}.srow.on{background:var(--soft);color:var(--a);font-weight:700}
+.spick{flex:1;min-width:0;min-height:44px;padding:6px 10px;text-align:left;color:inherit}
+.slist .gen{flex:0 0 60px;margin:0 4px}
+#sample::before,#tap::before,.sico::before,.sx::before,.pick::after,summary::before{content:"";display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;background:currentColor}
+#sample::before,#tap::before{margin-right:8px}summary{list-style:none}summary::-webkit-details-marker{display:none}summary::before{margin-right:6px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}details[open]>summary::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+#sample::before,.sico.play::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E") center/contain no-repeat}#tap::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v6l5 1.500V17l-2 5H9l-4-7 2-2 2 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v6l5 1.500V17l-2 5H9l-4-7 2-2 2 2'/%3E%3C/svg%3E") center/contain no-repeat}.sx::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}.pick::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.sico.fav::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20S3 14.500 3 8.500a4.500 4.500 0 0 1 9-1.5 4.500 4.500 0 0 1 9 1.5C21 14.500 12 20 12 20z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20S3 14.500 3 8.500a4.500 4.500 0 0 1 9-1.5 4.500 4.500 0 0 1 9 1.5C21 14.500 12 20 12 20z'/%3E%3C/svg%3E") center/contain no-repeat}.sico.fav[aria-pressed=true]::before{background:#e11d48;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20S3 14.500 3 8.500a4.500 4.500 0 0 1 9-1.5 4.500 4.500 0 0 1 9 1.5C21 14.500 12 20 12 20z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20S3 14.500 3 8.500a4.500 4.500 0 0 1 9-1.5 4.500 4.500 0 0 1 9 1.5C21 14.500 12 20 12 20z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -141,7 +154,7 @@ nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{conten
     <label id="vcount">0 / 3000</label>
     <label for="voice" data-en="Voice">အသံ</label><select id="voice"></select>
     <label for="vmodel">Model</label><select id="vmodel"></select>
-    <div class="row"><button class="btn" id="sample" data-en="▶ Listen to sample">▶ စမ်းနားထောင်</button><button class="btn main" data-do="voice" data-en="Generate">အသံထုတ်မယ်</button></div>
+    <div class="row"><button class="btn" id="sample" data-en="Listen to sample">စမ်းနားထောင်</button><button class="btn main" data-do="voice" data-en="Generate">အသံထုတ်မယ်</button></div>
     <audio id="player" controls hidden></audio><button class="btn" id="mp3" hidden data-en="Save MP3">MP3 သိမ်းမယ်</button>
     <details><summary data-en="+ Add your own voice / model">+ ကိုယ်ပိုင် အသံ / Model ထည့်</summary>
       <div id="cfields">
@@ -156,7 +169,7 @@ nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{conten
     </details>
   </section>
   <section data-page="voice"><h2 data-en="File tools">ဖိုင်ပြောင်း</h2>
-    <label for="cfile" data-en="Video / audio → MP3, or text / subtitle file → voice box">Video / အသံ → MP3၊ စာ / SRT ဖိုင် → အသံထုတ်အကွက်</label>
+    <label for="cfile" data-en="Video / audio = MP3, or text / subtitle file = voice box">Video / အသံ = MP3၊ စာ / SRT ဖိုင် = အသံထုတ်အကွက်</label>
     <input id="cfile" type="file" accept="video/*,audio/*,.txt,.srt,.vtt">
     <button class="btn main" id="convert" data-en="Convert">ပြောင်းမယ်</button>
     <button class="btn" id="cdl" hidden data-en="Download MP3">MP3 ဒေါင်းမယ်</button>
@@ -164,9 +177,9 @@ nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{conten
   <section id="stage" data-page="video"><canvas id="cv" hidden></canvas><canvas id="sp" width="720" height="1280" aria-label="Preview"></canvas>
     <div id="chips"><button data-v="files" data-en="Files" class=on>ဖိုင်</button><button data-v="sub" data-en="Subs">စာတန်း</button><button data-v="logo" data-en="Logo">Logo</button><button data-v="word" data-en="Text">စာ</button><button data-v="out" data-en="Export">ထုတ်ယူ</button></div></section>
   <section data-page="video" data-s="logo"><h2>Logo</h2><input id="lfile" type="file" accept="image/*" aria-label="Logo">
-<label><span data-en="Position">နေရာ</span><select id="lpos"><option value="" data-en="Custom (drag)">ဆွဲရွှေ့ထား</option><option value="15,10">↖</option><option value="50,10">↑</option><option value="85,10">↗</option><option value="15,50">←</option><option value="50,50">•</option><option value="85,50">→</option><option value="15,90">↙</option><option value="50,90">↓</option><option value="85,90">↘</option></select></label>
-<label><span data-en="Left ↔ right">ဘယ် ↔ ညာ</span><input id="lx" type="range" min="0" max="100" value="85"></label>
-<label><span data-en="Up ↕ down">အပေါ် ↕ အောက်</span><input id="ly" type="range" min="0" max="100" value="10"></label>
+<label><span data-en="Position">နေရာ</span><select id="lpos"><option value="" data-en="Custom (drag)">ဆွဲရွှေ့ထား</option><option value="15,10">Top left</option><option value="50,10">Top</option><option value="85,10">Top right</option><option value="15,50">Left</option><option value="50,50">Center</option><option value="85,50">Right</option><option value="15,90">Bottom left</option><option value="50,90">Bottom</option><option value="85,90">Bottom right</option></select></label>
+<label><span data-en="Left / right">ဘယ် / ညာ</span><input id="lx" type="range" min="0" max="100" value="85"></label>
+<label><span data-en="Up / down">အပေါ် / အောက်</span><input id="ly" type="range" min="0" max="100" value="10"></label>
 <label><span data-en="Size">အရွယ်</span><input id="lsize" type="range" min="5" max="80" value="20"></label>
 <label><span data-en="Opacity">အထင် / အမှိန်</span><input id="lop" type="range" min="5" max="100" value="100"></label>
 <label><span data-en="Brightness">အလင်း / အမှောင်</span><input id="lbri" type="range" min="-100" max="100" value="0"></label>
@@ -175,9 +188,9 @@ nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{conten
     <button class="btn" id="lclear" data-en="Remove logo">Logo ဖယ်မယ်</button></section>
   <section data-page="video" data-s="word"><h2 data-en="Add text">စာထည့်</h2><input id="wtext" maxlength="80" aria-label="Text" placeholder="Channel name">
     <label>Font<select id="wfont"></select></label>
-<label><span data-en="Position">နေရာ</span><select id="wpos"><option value="" data-en="Custom (drag)">ဆွဲရွှေ့ထား</option><option value="15,10">↖</option><option value="50,10">↑</option><option value="85,10">↗</option><option value="15,50">←</option><option value="50,50">•</option><option value="85,50">→</option><option value="15,90">↙</option><option value="50,90">↓</option><option value="85,90">↘</option></select></label>
-<label><span data-en="Left ↔ right">ဘယ် ↔ ညာ</span><input id="wx" type="range" min="0" max="100" value="50"></label>
-<label><span data-en="Up ↕ down">အပေါ် ↕ အောက်</span><input id="wy" type="range" min="0" max="100" value="90"></label>
+<label><span data-en="Position">နေရာ</span><select id="wpos"><option value="" data-en="Custom (drag)">ဆွဲရွှေ့ထား</option><option value="15,10">Top left</option><option value="50,10">Top</option><option value="85,10">Top right</option><option value="15,50">Left</option><option value="50,50">Center</option><option value="85,50">Right</option><option value="15,90">Bottom left</option><option value="50,90">Bottom</option><option value="85,90">Bottom right</option></select></label>
+<label><span data-en="Left / right">ဘယ် / ညာ</span><input id="wx" type="range" min="0" max="100" value="50"></label>
+<label><span data-en="Up / down">အပေါ် / အောက်</span><input id="wy" type="range" min="0" max="100" value="90"></label>
 <label><span data-en="Size">အရွယ်</span><input id="wsize" type="range" min="2" max="20" value="6"></label>
 <label><span data-en="Opacity">အထင် / အမှိန်</span><input id="wop" type="range" min="5" max="100" value="100"></label>
 <label><span data-en="Colour">အရောင်</span><input id="wcolor" type="color" value="#ffffff"></label></section>
@@ -191,7 +204,7 @@ nav button:nth-child(1)::after{content:"1"}nav button:nth-child(2)::after{conten
     <label for="subtext" data-en="Text spoken in the audio">အသံထဲမှာ ပြောတဲ့ စာ</label><textarea id="subtext"></textarea>
     <button class="btn main" id="mksubs" data-en="Sync to voice">အသံနဲ့ ကိုက်အောင် ချိန်မယ်</button>
     <label for="subs" data-en="start second | text (editable)">စမယ့်စက္ကန့် | စာ (ပြင်လို့ရ)</label><textarea id="subs"></textarea>
-    <button class="btn" id="tap">👆 နှိပ်ပြီး ကိုယ်တိုင်ချိန်မယ်</button><p id="tapline"></p>
+    <button class="btn" id="tap">နှိပ်ပြီး ကိုယ်တိုင်ချိန်မယ်</button><p id="tapline"></p>
     
 <div class="row"><label><span data-en="Design">ဒီဇိုင်း</span><select id="fpreset"><option value="classic">Classic</option><option value="yellow" data-en="Bold yellow">YouTube အဝါ</option><option value="neon">Neon</option><option value="sticker">Sticker</option><option value="cinema">Cinema</option></select></label><label><span data-en="Font">Font</span><select id="ffont"><option value="600|Noto Sans Myanmar">Noto Sans</option><option value="900|Noto Sans Myanmar">Noto Sans Black</option><option value="700|Noto Serif Myanmar">Noto Serif</option><option value="700|Padauk">Padauk</option></select></label></div>
 <div class="row"><label><span data-en="Appear">ပေါ်လာပုံ</span><select id="fin"><option value="fade" data-en="Fade">မှိန်ပြီးလင်း</option><option value="up" data-en="From below">အောက်ကနေ</option><option value="down" data-en="From above">အပေါ်ကနေ</option><option value="side" data-en="From side">ဘေးကနေ</option><option value="zoom" data-en="Zoom">ချဲ့</option><option value="pop" data-en="Pop">ခုန်ပေါ်</option><option value="wipe" data-en="Wipe">ဖြန့်ပြ</option><option value="none" data-en="None">မသုံး</option></select></label><label><span data-en="Disappear">ပျောက်သွားပုံ</span><select id="fout"><option value="fade" data-en="Fade">မှိန်ပြီးလင်း</option><option value="up" data-en="From below">အောက်ကနေ</option><option value="down" data-en="From above">အပေါ်ကနေ</option><option value="side" data-en="From side">ဘေးကနေ</option><option value="zoom" data-en="Zoom">ချဲ့</option><option value="pop" data-en="Pop">ခုန်ပေါ်</option><option value="wipe" data-en="Wipe">ဖြန့်ပြ</option><option value="none" data-en="None">မသုံး</option></select></label></div>
@@ -301,7 +314,7 @@ function notify(text, bad) {
   const msg = document.createElement("span"), when = document.createElement("small"), x = document.createElement("button");
   msg.textContent = text;
   when.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  x.textContent = "✕";
+  x.className = "sx";
   x.setAttribute("aria-label", "Remove");
   x.onclick = () => d.remove();
   d.append(msg, when, x);
@@ -367,7 +380,7 @@ function options(select, list) {
   if (list.some(([value]) => value === old)) select.value = old;
 }
 const custom = () => prof.voices || [];
-const allVoices = () => [...PRESETS, ...custom().map((c) => ["★ " + c.name, c.voice, c.style]), ...PREBUILT.map((v) => [v, v, ""])];
+const allVoices = () => [...PRESETS, ...custom().map((c) => [c.name + " (custom)", c.voice, c.style]), ...PREBUILT.map((v) => [v, v, ""])];
 function paintVoices() {
   options($("voice"), allVoices().map((v, i) => [String(i), v[0]]));
   options($("cbase"), PREBUILT.map((v) => [v, v]));
@@ -376,6 +389,86 @@ function paintVoices() {
   options($("vmodel"), tts.map((m) => [m, m.includes("lite") ? m + T(" (မြန်မာစာ မရ)", " (no Burmese)") : m]));
   options($("tmodel"), text.map((m) => [m, m]));
 }
+// ကိုယ်ပိုင် dropdown: select ကို ဖျောက်ပြီး အောက်ကတက်လာတဲ့ စာရင်းနဲ့ ရွေးတယ်
+const favs = new Set((() => { try { return JSON.parse(localStorage.getItem("favVoices")) || []; } catch { return []; } })());
+const sheet = document.createElement("div"), panel = document.createElement("div");
+sheet.id = "sheet";
+sheet.hidden = true;
+sheet.append(panel);
+document.body.append(sheet);
+const closeSheet = () => { sheet.hidden = true; };
+sheet.onclick = (e) => { if (e.target === sheet) closeSheet(); };
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text || "" });
+
+function openSheet(sel) {
+  const isVoice = sel.id.startsWith("voice"), head = make("div", "shead"), list = make("div", "slist");
+  const x = make("button", "sx");
+  x.type = "button";
+  x.setAttribute("aria-label", "Close");
+  x.onclick = closeSheet;
+  head.append(make("b", "", sel.dataset.title), x);
+  const draw = () => {
+    const opts = [...sel.options];
+    if (isVoice) opts.sort((a, b) => favs.has(b.text) - favs.has(a.text));
+    list.replaceChildren(...opts.map((o) => {
+      const row = make("div", o.value === sel.value ? "srow on" : "srow"), pick = make("button", "spick", o.text);
+      pick.type = "button";
+      pick.onclick = () => {
+        sel.value = o.value;
+        sel.dispatchEvent(new Event("input", { bubbles: true }));
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        closeSheet();
+      };
+      row.append(pick);
+      if (isVoice) {
+        const fav = make("button", "sico fav"), play = make("button", "sico play");
+        fav.type = play.type = "button";
+        fav.setAttribute("aria-label", "Favorite " + o.text);
+        fav.setAttribute("aria-pressed", favs.has(o.text));
+        play.setAttribute("aria-label", "Play " + o.text);
+        fav.onclick = () => {
+          favs.has(o.text) ? favs.delete(o.text) : favs.add(o.text);
+          localStorage.setItem("favVoices", JSON.stringify([...favs]));
+          const y = list.scrollTop;
+          draw();
+          list.scrollTop = y;
+        };
+        play.onclick = () => run(T("နမူနာ အသံ", "Sample"), () => playSample(o.value), play, true);
+        row.append(fav, play);
+      }
+      return row;
+    }));
+  };
+  draw();
+  panel.replaceChildren(head, list);
+  sheet.hidden = false;
+  list.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+}
+
+const valueProp = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+function enhance(sel) {
+  const btn = make("button", "pick");
+  btn.type = "button";
+  const label = document.querySelector(`label[for="${sel.id}"]`) || sel.closest("label");
+  const sync = () => {
+    btn.textContent = sel.selectedOptions[0]?.text || "—";
+    btn.disabled = sel.disabled;
+    btn.hidden = sel.hidden;
+    const t = label ? [...label.childNodes].filter((n) => n !== sel && n !== btn).map((n) => n.textContent).join("").trim() : "";
+    sel.dataset.title = t || sel.getAttribute("aria-label") || "";
+    btn.setAttribute("aria-label", sel.dataset.title + ": " + btn.textContent);
+  };
+  Object.defineProperty(sel, "value", { get() { return valueProp.get.call(sel); }, set(v) { valueProp.set.call(sel, v); sync(); } });
+  btn.onclick = (e) => { e.preventDefault(); sel.dispatchEvent(new Event("pointerdown")); openSheet(sel); };
+  sel.before(btn);
+  sel.style.display = "none";
+  sel.addEventListener("change", sync);
+  new MutationObserver(sync).observe(sel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["disabled", "hidden"] });
+  sync();
+}
+document.querySelectorAll("select").forEach(enhance);
+
 function restoreModels() {
   $("vmodel").value = localStorage.getItem("vmodel") || "gemini-3.8-flash-tts";
   $("tmodel").value = localStorage.getItem("tmodel") || "gemini-3.8-flash";
@@ -399,7 +492,7 @@ $("cadd").onclick = () => run(T("အသံ ထည့်ခြင်း", "Adding
 }, $("cadd"));
 $("cdel").onclick = () => run(T("အသံ ဖျက်ခြင်း", "Removing voice"), async () => {
   const i = $("voice").value - PRESETS.length;
-  if (!custom()[i]) throw new Error(T("★ ပါတဲ့ အသံကို ရွေးပါ", "Select a ★ voice first"));
+  if (!custom()[i]) throw new Error(T("ကိုယ်ပိုင်အသံကို ရွေးပါ", "Select a custom voice first"));
   await saveProfile({ voices: custom().filter((_, n) => n !== i) });
 }, $("cdel"));
 $("madd").onclick = () => run(T("Model ထည့်ခြင်း", "Adding model"), async () => {
@@ -425,15 +518,25 @@ function playBlob(blob) {
   p.hidden = false;
   p.play().catch(() => {});
 }
-// နမူနာ: စာရဲ့ အစ စာလုံး ၈၀ ပဲ ထုတ်တယ်။ တစ်ခါထုတ်ပြီးသား အသံ ထပ်နားထောင်ရင် quota မကုန်ပါ
+// နမူနာ: စာရဲ့ အစ စာလုံး ၈၀ ပဲ ထုတ်တယ်။ ဖုန်းထဲ သိမ်းထားလို့ ထပ်နားထောင်ရင် quota မကုန်ပါ
 const samples = new Map();
-$("sample").onclick = () => run(T("နမူနာ အသံ", "Sample"), async () => {
-  const text = $("text").value.trim().slice(0, 80) || "မင်္ဂလာပါ။ ဒါက အသံနမူနာ ဖြစ်ပါတယ်။";
-  const key = [$("vmodel").value, ...allVoices()[$("voice").value].slice(1), text].join("|");
-  if (!samples.has(key)) samples.set(key, await speech(text));
+async function playSample(i) {
+  const text = $("vtext").value.trim().slice(0, 80) || "မင်္ဂလာပါ။ ဒါက အသံနမူနာ ဖြစ်ပါတယ်။";
+  const [, voice, style] = allVoices()[i];
+  const key = "/sample?" + new URLSearchParams({ m: $("vmodel").value, voice, style, text });
+  let blob = samples.get(key);
+  const cache = await caches.open("voice-samples").catch(() => null);
+  if (!blob) blob = await (await cache?.match(key).catch(() => null))?.blob();
+  if (!blob) {
+    $("voice").value = String(i);
+    blob = await speech(text);
+    cache?.put(key, new Response(blob)).catch(() => {});
+  }
+  samples.set(key, blob);
   $("mp3").hidden = true;
-  playBlob(samples.get(key));
-}, $("sample"));
+  playBlob(blob);
+}
+$("sample").onclick = () => run(T("နမူနာ အသံ", "Sample"), () => playSample($("voice").value), $("sample"), true);
 
 const actions = {
   async transcript() {
@@ -508,7 +611,7 @@ addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEven
 $("install").onclick = async () => { await installEvent.prompt(); $("install").hidden = true; };
 
 let busy = false;
-async function run(label, task, source) {
+async function run(label, task, source, quiet) {
   if (busy) return;
   busy = true;
   const box = document.createElement("div");
@@ -520,15 +623,17 @@ async function run(label, task, source) {
   const buttons = document.querySelectorAll("[data-do], #sample, #test, #keys, #saveme, #otp, #login, #show, #savelink, #export, #preview, #mksubs, #srt");
   buttons.forEach((x) => x.disabled = true);
   let value = 10;
-  show(value); toast(label, value);
-  const tick = setInterval(() => { value += (92 - value) / 8; toast(label, value); show(value); }, 600);
+  show(value); if (!quiet) toast(label, value);
+  const tick = setInterval(() => { value += (92 - value) / 8; if (!quiet) toast(label, value); show(value); }, 600);
   try {
     await task();
-    notify(label + T(" ပြီးပါပြီ", " done"));
-    alertAway(label + T(" ပြီးပါပြီ", " done"));
+    if (!quiet) {
+      notify(label + T(" ပြီးပါပြီ", " done"));
+      alertAway(label + T(" ပြီးပါပြီ", " done"));
+    }
   } catch (e) {
     notify(label + T(" မရပါ: ", " failed: ") + e.message, true);
-    alertAway(label + T(" မရပါ", " failed"));
+    if (!quiet) alertAway(label + T(" မရပါ", " failed"));
   }
   clearInterval(tick);
   show(100); setTimeout(() => box.remove(), 1200);
@@ -908,7 +1013,7 @@ let tapIndex = -1, tapCues = [];
 function stopTap() {
   tapIndex = -1;
   a.pause();
-  $("tap").textContent = T("👆 နှိပ်ပြီး ကိုယ်တိုင်ချိန်မယ်", "👆 Tap to time by hand");
+  $("tap").textContent = T("နှိပ်ပြီး ကိုယ်တိုင်ချိန်မယ်", "Tap to time by hand");
   $("tapline").textContent = "";
 }
 $("tap").onclick = () => {
@@ -1401,7 +1506,7 @@ $("thumb").onclick = () => run("Thumbnail", async () => {
 
 // long text + two voices
 $("voice").after(el(txt("label", "ဒုတိယအသံ (B: နဲ့ စတဲ့ စာကြောင်းအတွက်)", "Second voice (lines starting B:)", 'for="voice2"')));
-const v2 = el('<select id="voice2"></select>'); $("voice").nextElementSibling.after(v2);
+const v2 = el('<select id="voice2"></select>'); $("voice").nextElementSibling.after(v2); enhance(v2);
 const fill = () => { const keep = v2.value; v2.innerHTML = $("voice").innerHTML; if (keep) v2.value = keep; };
 v2.onpointerdown = v2.onfocus = fill; setTimeout(fill, 500);
 function split(text) {
@@ -1476,11 +1581,11 @@ new MutationObserver(filter).observe($("list"), { childList: true, subtree: true
 // next-step buttons
 const next = (host, my, en, go) => { const b = el(txt("button", my, en, 'class="btn next"')); b.onclick = go; host.append(b); };
 const lastOf = (page, sub) => [...document.querySelectorAll(`main>section[data-page="${page}"]${sub ? `[data-s="${sub}"]` : ""}`)].pop();
-next(lastOf("get"), "ရှေ့ဆက် → စာသား", "Next: Text", () => tab("text"));
-next($("lang").closest("section"), "ရှေ့ဆက် → အသံ", "Next: Voice", () => tab("voice"));
-next(lastOf("voice"), "ရှေ့ဆက် → Video", "Next: Video", () => tab("video"));
+next(lastOf("get"), "ရှေ့ဆက်: စာသား", "Next: Text", () => tab("text"));
+next($("lang").closest("section"), "ရှေ့ဆက်: အသံ", "Next: Voice", () => tab("voice"));
+next(lastOf("voice"), "ရှေ့ဆက်: Video", "Next: Video", () => tab("video"));
 [["files", "sub", "စာတန်း", "Subs"], ["sub", "logo", "Logo", "Logo"], ["logo", "word", "စာ", "Text"], ["word", "out", "ထုတ်ယူ", "Export"]].forEach(([from, to, my, en]) =>
-  next(lastOf("video", from), "ရှေ့ဆက် → " + my, "Next: " + en, () => { $("chips").querySelector(`[data-v="${to}"]`).click(); scrollTo(0, 0); }));
+  next(lastOf("video", from), "ရှေ့ဆက်: " + my, "Next: " + en, () => { $("chips").querySelector(`[data-v="${to}"]`).click(); scrollTo(0, 0); }));
 
 applyLang();
 const now = document.querySelector("nav button.on");
