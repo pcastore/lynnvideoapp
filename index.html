@@ -85,6 +85,9 @@ input[type=file]{padding:8px;border-style:dashed;background:#fff}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;color:#fff;background:#2563eb;border:0;border-radius:10px;padding:8px 14px;margin-right:10px;cursor:pointer}
 input[type=range]{border:0}
 [data-page][hidden],.btn[hidden],audio[hidden],#auth[hidden],#panel[hidden]{display:none}
+#auth{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:rgba(11,27,69,.6);overflow:auto}
+#auth .card{width:100%;max-width:360px;background:#fff;border:1.5px solid #93b4ee;border-radius:20px;padding:22px}
+#auth img{display:block;width:72px;border-radius:18px;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -93,14 +96,8 @@ input[type=range]{border:0}
 <main>
   <section class="glass" id="panel" hidden><div id="notes"></div><button class="btn main" id="clear">အကုန်ရှင်းမယ်</button></section>
   <section class="glass" data-page="get"><h2>ချိတ်ဆက်ခြင်း</h2>
-    <label for="api">Worker link</label><input id="api" type="url" placeholder="https://name.workers.dev">
     <button class="btn" id="test">ချိတ်ဆက်မှု စစ်မယ်</button>
-    <div id="auth">
-    <label for="email">Email</label><input id="email" type="email">
-    <label for="pass">Password</label><input id="pass" type="password">
-    <button class="btn main" id="login">Login ဝင်မယ်</button>
-    </div>
-    <button class="btn main" id="logout" hidden>Logout</button>
+    <button class="btn main" id="logout">Logout</button>
     <button class="btn" id="install" hidden>App Install လုပ်မယ်</button>
   </section>
   <section class="glass" data-page="get"><h2>Link ကနေ စာထုတ်</h2>
@@ -138,6 +135,13 @@ input[type=range]{border:0}
     <a class="btn main" id="dl" hidden>Video သိမ်းမယ်</a>
   </section>
 </main>
+<div id="auth" role="dialog" aria-modal="true" aria-label="Login" hidden>
+  <div class="card"><img src="icon-192.png" alt=""><h2>Login</h2>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <label for="api">Worker link</label><input id="api" type="url" value="https://video.pca-game-store.workers.dev">
+    <button class="btn main" id="login">Login ဝင်မယ်</button>
+  </div>
+</div>
 <audio id="a"></audio>
 <nav class="glass">
   <button data-tab="get"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M8 11h8M8 15h8"/></svg>စာထုတ်</button>
@@ -147,10 +151,8 @@ input[type=range]{border:0}
 </nav>
 <script>
 const $ = (id) => document.getElementById(id);
-let previous = "", timer, session;
-// Firebase Console ကနေ ကူးထည့်ပါ
-const FB = { apiKey: "AIzaSyAw_p1ApVybkSsrWsSaG99hyh9ddFg2rlU", project: "videoeditsdk" };
-$("api").value = localStorage.getItem("api") || "";
+let previous = "", timer, pending = "";
+$("api").value = localStorage.getItem("api") || $("api").value;
 
 function toast(text, value) {
   clearTimeout(timer);
@@ -177,7 +179,7 @@ async function call(body) {
   localStorage.setItem("api", api);
   const res = await fetch(api, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + await token() },
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(90000),
   });
@@ -288,70 +290,45 @@ $("save").onclick = () => {
 $("copy").onclick = () => navigator.clipboard.writeText($("text").value).then(() => notify("ကူးပြီးပါပြီ"));
 $("undo").onclick = () => { [previous, $("text").value] = [$("text").value, previous]; count(); };
 
-// ---------- Firebase (REST) ----------
+// ---------- Login / History ----------
+function token() {
+  const email = pending || localStorage.getItem("email");
+  if (!email) throw new Error("Login ဝင်ပါ");
+  return email;
+}
 function showAuth() {
-  const saved = !!localStorage.getItem("refresh");
-  $("auth").hidden = saved;
-  $("logout").hidden = !saved;
+  const out = !localStorage.getItem("email");
+  $("auth").hidden = !out;
+  document.querySelectorAll("header, main, nav").forEach((x) => x.inert = out);
 }
-async function token() {
-  if (session && Date.now() < session.until) return session.idToken;
-  const refresh = localStorage.getItem("refresh");
-  if (!refresh) throw new Error("Login ဝင်ပါ");
-  const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + FB.apiKey, {
-    method: "POST",
-    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
-  });
-  if (!r.ok) {
-    if (r.status === 400) { localStorage.removeItem("refresh"); showAuth(); }
-    throw new Error("Login ပြန်ဝင်ပါ");
-  }
-  const d = await r.json();
-  localStorage.setItem("refresh", d.refresh_token);
-  session = { idToken: d.id_token, localId: d.user_id, until: Date.now() + 3500000 };
-  return session.idToken;
-}
+$("login").onclick = () => run("Login", async () => {
+  pending = $("email").value.trim().toLowerCase();
+  try {
+    if (!pending) throw new Error("Email ထည့်ပါ");
+    await call({ action: "ping" });
+    localStorage.setItem("email", pending);
+    showAuth();
+  } finally { pending = ""; }
+});
 $("logout").onclick = () => {
-  localStorage.removeItem("refresh");
-  session = null;
+  localStorage.removeItem("email");
   $("list").replaceChildren();
   showAuth();
 };
 showAuth();
-$("login").onclick = () => run("Login", async () => {
-  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + FB.apiKey, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: $("email").value, password: $("pass").value, returnSecureToken: true }),
-  });
-  if (!r.ok) throw new Error("Email သို့ password မှားနေပါတယ်");
-  session = await r.json();
-  session.until = Date.now() + 3500000;
-  localStorage.setItem("refresh", session.refreshToken);
-  $("pass").value = "";
-  showAuth();
-});
-const docs = () => `https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/users/${session.localId}/history`;
-async function saveHistory(text) {
-  const idToken = await token();
-  const r = await fetch(docs(), {
-    method: "POST", headers: { Authorization: "Bearer " + idToken },
-    body: JSON.stringify({ fields: { text: { stringValue: text.slice(0, 20000) }, at: { timestampValue: new Date().toISOString() } } }),
-  });
-  if (!r.ok) notify("History မသိမ်းနိုင်ပါ", true);
+
+const history10 = () => JSON.parse(localStorage.getItem("history") || "[]");
+function saveHistory(text) {
+  try { localStorage.setItem("history", JSON.stringify([text, ...history10()].slice(0, 10))); }
+  catch { notify("History မသိမ်းနိုင်ပါ", true); }
 }
-$("hist").onclick = () => run("History", async () => {
-  const idToken = await token();
-  const r = await fetch(docs() + "?pageSize=10&orderBy=at%20desc", { headers: { Authorization: "Bearer " + idToken } });
-  if (!r.ok) throw new Error("History မရပါ");
-  const items = (await r.json()).documents || [];
-  $("list").replaceChildren(...items.map((d) => {
-    const b = document.createElement("button");
-    b.className = "btn main";
-    b.textContent = d.fields.text.stringValue.slice(0, 60);
-    b.onclick = () => setText(d.fields.text.stringValue);
-    return b;
-  }));
-});
+$("hist").onclick = () => $("list").replaceChildren(...history10().map((t) => {
+  const b = document.createElement("button");
+  b.className = "btn main";
+  b.textContent = t.slice(0, 60);
+  b.onclick = () => setText(t);
+  return b;
+}));
 
 // ---------- Video + Voice ----------
 const v = $("v"), a = $("a"), cv = $("cv");
